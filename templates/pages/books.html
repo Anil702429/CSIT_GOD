@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Books - CSIT Entrance Preparation{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: var(--background) !important; color: var(--text-header); }
+  .books-hero { background: var(--card-bg); padding: 80px 0 40px; text-align: center; border-radius: 0 0 2rem 2rem; font-family: 'Poppins', sans-serif; }
+  .books-hero h1 { color: var(--text-header); font-weight: 700; }
+  .books-hero p { color: var(--accent); font-family: 'Inter', sans-serif; font-size: 1.1rem; }
+  .books-section { padding: 40px 0; }
+  .book-card { background: var(--background); border-radius: 1.2rem; box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10); margin-bottom: 2rem; }
+  .book-card h5 { color: var(--accent); font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .book-card p { color: var(--text-header); font-family: 'Inter', sans-serif; }
+  .book-cover { width: 100%; max-width: 120px; margin: 0 auto 1rem; display: block; border-radius: 0.5rem; box-shadow: 0 2px 8px rgba(34, 40, 49, 0.10); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="books-hero">
+  <h1>Books for CSIT Entrance</h1>
+  <p>Find the best books and study materials to prepare for the CSIT entrance exam.</p>
+</div>
+<div class="container books-section">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="book-card p-4 text-center">
+        <img src="/media/books/Introduction_to_Information_Technology_Note_NBIILe1.pdf" alt="IT Book" class="book-cover">
+        <h5>Introduction to Information Technology</h5>
+        <p>Comprehensive guide covering all IT fundamentals required for the entrance exam.</p>
+        <a href="/media/books/Introduction_to_Information_Technology_Note_NBIILe1.pdf" class="btn btn-warning text-white" style="border-radius:2rem;">Download PDF</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="book-card p-4 text-center">
+        <img src="/media/books/Introduction_to_Information_Technology_Note.pdf" alt="IT Book" class="book-cover">
+        <h5>IT Notes (PDF)</h5>
+        <p>Essential notes for quick revision and last-minute preparation.</p>
+        <a href="/media/books/Introduction_to_Information_Technology_Note.pdf" class="btn btn-warning text-white" style="border-radius:2rem;">Download PDF</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="book-card p-4 text-center">
+        <img src="https://via.placeholder.com/120x160?text=Book+Cover" alt="Sample Book" class="book-cover">
+        <h5>Sample Entrance Book</h5>
+        <p>Practice questions and solved papers for the CSIT entrance exam.</p>
+        <a href="#" class="btn btn-warning text-white" style="border-radius:2rem;">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

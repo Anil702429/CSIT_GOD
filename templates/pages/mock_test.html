@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Mock Test - CSIT Entrance Preparation{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: var(--background) !important; color: var(--text-header); }
+  .mocktest-hero { background: var(--card-bg); padding: 80px 0 40px; text-align: center; border-radius: 0 0 2rem 2rem; font-family: 'Poppins', sans-serif; }
+  .mocktest-hero h1 { color: var(--text-header); font-weight: 700; }
+  .mocktest-hero p { color: var(--accent); font-family: 'Inter', sans-serif; font-size: 1.1rem; }
+  .mocktest-section { padding: 40px 0; }
+  .mock-card { background: var(--background); border-radius: 1.2rem; box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10); margin-bottom: 2rem; }
+  .mock-card h5 { color: var(--accent); font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .mock-card p { color: var(--text-header); font-family: 'Inter', sans-serif; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mocktest-hero">
+  <h1>Mock Test for CSIT Entrance</h1>
+  <p>Practice with realistic mock tests and evaluate your readiness for the entrance exam.</p>
+</div>
+<div class="container mocktest-section">
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="mock-card p-4 h-100">
+        <h5>Full-Length Mock Test</h5>
+        <p>Attempt a complete mock test simulating the actual entrance exam. The timer is set for <strong>2 hours</strong>. Get your score and review answers after submission.</p>
+        <a href="#" class="btn btn-success w-100 mb-2" style="border-radius:2rem;">Start Full Test</a>
+        <div class="small text-muted">Timer: 2 hours</div>
+        <!-- Placeholder: On click, show test interface with timer and questions -->
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="mock-card p-4 h-100">
+        <h5>Sectional Practice</h5>
+        <p>Focus on specific sections like Mathematics, English, or Science. After the test, see the correct answers and detailed explanations for each question.</p>
+        <a href="#" class="btn btn-primary w-100 mb-2" style="border-radius:2rem;">Practice Sections</a>
+        <div class="small text-muted">Answers & explanations shown after test</div>
+        <!-- Placeholder: On click, show section selection and practice interface -->
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="mock-card p-4 h-100">
+        <h5>Past Year Papers</h5>
+        <p>Try questions from previous years' entrance exams to understand the pattern and difficulty level. Review answers and explanations after completion.</p>
+        <a href="#" class="btn btn-warning w-100 mb-2 text-white" style="border-radius:2rem;">View Papers</a>
+        <div class="small text-muted">Includes answer keys & explanations</div>
+        <!-- Placeholder: On click, show past papers and interactive practice -->
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

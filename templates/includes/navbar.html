@@ -1,0 +1,90 @@
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top sunrise-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-graduation-cap me-2"></i>CSIT GOD
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'semesters' %}">Semesters</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'entrance' %}">Entrance</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'community' %}">Community</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'ai_assistant' %}">AI Assistant</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+                </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item dropdown d-flex align-items-center">
+                    <a class="nav-link dropdown-toggle p-0 d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 100%;">
+                        <i class="fas fa-user-circle" style="font-size: 1.5rem; vertical-align: middle;"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        <li class="dropdown-item-text text-center">
+                            <i class="fas fa-user-circle fa-2x mb-2"></i><br>
+                            <strong>{{ user.username }}</strong><br>
+                            <span class="small text-muted">{{ user.email }}</span>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+                        <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'signup' %}">Signup</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+<style>
+.sunrise-navbar {
+    background: rgba(255,255,255,0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+.sunrise-navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #1e293b !important;
+}
+.sunrise-navbar .nav-link {
+    color: #374151 !important;
+    font-weight: 500;
+    font-family: 'Inter', Arial, sans-serif;
+    transition: color 0.2s;
+}
+.sunrise-navbar .nav-link.active, .sunrise-navbar .nav-link:hover {
+    color: #ef4444 !important;
+}
+.sunrise-navbar .dropdown-menu {
+    border-radius: 1rem;
+    box-shadow: 0 2px 12px rgba(252, 211, 77, 0.10);
+}
+.sunrise-navbar .dropdown-item:active {
+    background: #fcd34d;
+    color: #1e293b;
+}
+</style>

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Lectures - CSIT Entrance Preparation{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: var(--background) !important; color: var(--text-header); }
+  .lectures-hero { background: var(--card-bg); padding: 80px 0 40px; text-align: center; border-radius: 0 0 2rem 2rem; font-family: 'Poppins', sans-serif; }
+  .lectures-hero h1 { color: var(--text-header); font-weight: 700; }
+  .lectures-hero p { color: var(--accent); font-family: 'Inter', sans-serif; font-size: 1.1rem; }
+  .lecture-section { padding: 40px 0; }
+  .lecture-card { background: var(--background); border-radius: 1.2rem; box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10); margin-bottom: 2rem; }
+  .lecture-card h5 { color: var(--accent); font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .lecture-card p { color: var(--text-header); font-family: 'Inter', sans-serif; }
+  .video-embed { width: 100%; height: 250px; border-radius: 1rem; margin-bottom: 1rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lectures-hero">
+  <h1>Lectures for CSIT Entrance</h1>
+  <p>Explore curated video playlists for each subject to strengthen your entrance preparation.</p>
+</div>
+<div class="container lecture-section">
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="lecture-card p-4">
+        <h5>Physics</h5>
+        <iframe class="video-embed" src="https://www.youtube.com/embed/videoseries?list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic" title="Physics Playlist" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="lecture-card p-4">
+        <h5>Chemistry</h5>
+        <iframe class="video-embed" src="https://www.youtube.com/embed/videoseries?list=PLPH7f_7ZlzxTQbZ2v3g5Q2Q2Q2Q2Q2Q2Q" title="Chemistry Playlist" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="lecture-card p-4">
+        <h5>Mathematics</h5>
+        <iframe class="video-embed" src="https://www.youtube.com/embed/videoseries?list=PLPH7f_7ZlzxTQbZ2v3g5Q2Q2Q2Q2Q2Q2Q" title="Mathematics Playlist" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="lecture-card p-4">
+        <h5>English</h5>
+        <iframe class="video-embed" src="https://www.youtube.com/embed/videoseries?list=PLPH7f_7ZlzxTQbZ2v3g5Q2Q2Q2Q2Q2Q2Q" title="English Playlist" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="lecture-card p-4">
+        <h5>Computer</h5>
+        <iframe class="video-embed" src="https://www.youtube.com/embed/videoseries?list=PLPH7f_7ZlzxTQbZ2v3g5Q2Q2Q2Q2Q2Q2Q" title="Computer Playlist" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

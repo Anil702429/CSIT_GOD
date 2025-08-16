@@ -1,0 +1,408 @@
+{% extends 'base.html' %}
+
+{% block title %}1st Semester Subjects - CSIT GOD{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: var(--background) !important;
+    color: var(--text-header);
+  }
+  .semester-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-header);
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .card {
+    border: 1.5px solid var(--card-border);
+    border-radius: 1.2rem;
+    box-shadow: 0 2px 12px var(--card-border, #393E46, 0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--card-bg);
+    color: var(--text-header);
+  }
+  .card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 32px var(--accent-hover, #008891, 0.18);
+  }
+  .card-title {
+    color: var(--accent);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+  }
+  .card-text {
+    color: var(--text-header);
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .d-flex span {
+    color: var(--accent);
+    font-size: 0.98rem;
+    margin-right: 1.2rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--background);
+    border: 2.5px solid var(--accent-hover);
+    font-weight: 700;
+    font-size: 1.08rem;
+    border-radius: 2.5rem;
+    padding: 0.65rem 1.8rem;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+    box-shadow: 0 4px 16px 0 rgba(0, 173, 181, 0.18);
+    letter-spacing: 0.5px;
+    margin-top: 0.8rem;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    color: var(--background);
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px 0 rgba(0, 173, 181, 0.28);
+    transform: scale(1.08);
+  }
+  .card-footer {
+    border-top: none;
+    background: transparent;
+    text-align: right;
+  }
+  .bi-star {
+    color: var(--accent);
+    font-size: 1.2rem;
+  }
+  .semester-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2.5rem 0 2.5rem 0;
+    background: var(--card-bg);
+    border-radius: 1.2rem;
+    overflow: hidden;
+    box-shadow: 0 2px 12px var(--card-border, #393E46, 0.10);
+  }
+  .semester-table th, .semester-table td {
+    padding: 0.85rem 1.1rem;
+    text-align: center;
+    border-bottom: 1.5px solid var(--card-border);
+    color: var(--text-header);
+    font-size: 1.04rem;
+  }
+  .semester-table th {
+    background: var(--accent);
+    color: var(--background);
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: 0.5px;
+  }
+  .semester-table tr:last-child td {
+    border-bottom: none;
+  }
+  .semester-table .elective {
+    background: var(--accent-hover);
+    color: var(--background);
+    font-style: italic;
+  }
+  .semester-table .total-row td {
+    font-weight: 700;
+    background: var(--background);
+    color: var(--accent);
+    border-bottom: none;
+  }
+  @media (max-width: 767px) {
+    .card-title {
+      font-size: 1.1rem;
+    }
+    .card-text {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Sticky Semester Navigation -->
+    <nav class="semester-nav sticky-top bg-white py-2 mb-4" style="z-index: 10; border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.08);">
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="#sem1" class="btn btn-outline-primary">Semester I</a>
+        <a href="#sem2" class="btn btn-outline-primary">Semester II</a>
+        <a href="#sem3" class="btn btn-outline-primary">Semester III</a>
+        <a href="#sem4" class="btn btn-outline-primary">Semester IV</a>
+        <a href="#sem5" class="btn btn-outline-primary">Semester V</a>
+        <a href="#sem6" class="btn btn-outline-primary">Semester VI</a>
+        <a href="#sem7" class="btn btn-outline-primary">Semester VII</a>
+        <a href="#sem8" class="btn btn-outline-primary">Semester VIII</a>
+      </div>
+    </nav>
+
+    <!-- Semester I -->
+    <section id="sem1" class="mb-5 p-3" style="background: var(--card-bg); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.06);">
+      <h2 class="mb-4">1st Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Introduction to Information Technology</h5>
+                    <p class="card-text">This course introduces fundamental concepts of Information Technology and computer science.</p>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC109</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">C Programming</h5>
+                    <p class="card-text">This course is designed to familiarize students to the techniques of programming in C.</p>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC110</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Digital Logic</h5>
+                    <p class="card-text">This course introduces the basic tools for the design of digital circuits and introducing digital logic concepts.</p>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC111</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Mathematics I</h5>
+                    <p class="card-text">This course makes students able to understand and formulate real-world problems into mathematics and solve them.</p>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>MTH112</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Physics</h5>
+                    <p class="card-text">This course provides knowledge in physics and applies this knowledge to computer science.</p>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>PHY113</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Semester II -->
+    <section id="sem2" class="mb-5 p-3" style="background: var(--background); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.04);">
+      <h2 class="mb-4">2nd Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Discrete Structure</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC160</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Object-Oriented Programming</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC161</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Microprocessor</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC162</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Mathematics II</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>MTH163</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Statistics I</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="me-3"><i class="bi bi-journal-code"></i> <b>STA164</b></span>
+                        <span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span>
+                        <span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Semester III -->
+    <section id="sem3" class="mb-5 p-3" style="background: var(--card-bg); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.06);">
+      <h2 class="mb-4">3rd Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Data Structure and Algorithm</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC206</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Numerical Method</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC207</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Computer Architecture</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC208</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Computer Graphics</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC209</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Statistics II</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>STA210</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+    </div>
+    </section>
+
+    <!-- Semester IV -->
+    <section id="sem4" class="mb-5 p-3" style="background: var(--background); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.04);">
+      <h2 class="mb-4">4th Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Theory of Computation</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC257</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Computer Networks</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC258</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Operating Systems</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC259</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Database Management System</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC260</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Artificial Intelligence</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC261</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+    </div>
+    </section>
+
+    <!-- Semester V -->
+    <section id="sem5" class="mb-5 p-3" style="background: var(--card-bg); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.06);">
+      <h2 class="mb-4">5th Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Design and Analysis of Algorithms</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC314</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">System Analysis and Design</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC315</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Cryptography</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC316</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Simulation and Modeling</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC317</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Web Technology</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC318</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Elective I</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>Elective</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div><div class="mt-2"><span class="badge bg-info">Elective</span></div></div></div></div>
+    </div>
+    <div class="mb-4 ms-2">
+      <strong>List of Electives:</strong>
+      <ul>
+        <li>Multimedia Computing (CSC319)</li>
+        <li>Wireless Networking (CSC320)</li>
+        <li>Image Processing (CSC321)</li>
+        <li>Knowledge Management (CSC322)</li>
+        <li>Society and Ethics in Information Technology (CSC323)</li>
+        <li>Microprocessor Based Design (CSC324)</li>
+      </ul>
+    </div>
+    </section>
+
+    <!-- Semester VI -->
+    <section id="sem6" class="mb-5 p-3" style="background: var(--background); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.04);">
+      <h2 class="mb-4">6th Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Software Engineering</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC364</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Compiler Design and Construction</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC365</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">E-Governance</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC366</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">NET Centric Computing</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC367</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Technical Writing</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC368</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Elective II</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>Elective</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div><div class="mt-2"><span class="badge bg-info">Elective</span></div></div></div></div>
+    </div>
+    <div class="mb-4 ms-2">
+      <strong>List of Electives:</strong>
+      <ul>
+        <li>Applied Logic (CSC369)</li>
+        <li>E-Commerce (CSC370)</li>
+        <li>Automation and Robotics (CSC371)</li>
+        <li>Neural Networks (CSC372)</li>
+        <li>Computer Hardware Design (CSC373)</li>
+        <li>Cognitive Science (CSC3474)</li>
+      </ul>
+    </div>
+    </section>
+
+    <!-- Semester VII -->
+    <section id="sem7" class="mb-5 p-3" style="background: var(--card-bg); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.06);">
+      <h2 class="mb-4">7th Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Advanced Java Programming</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC409</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Data Warehousing and Data Mining</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC410</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Principles of Management</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC411</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Project Work</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC412</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Elective III</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>Elective</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div><div class="mt-2"><span class="badge bg-info">Elective</span></div></div></div></div>
+    </div>
+    <div class="mb-4 ms-2">
+      <strong>List of Electives:</strong>
+      <ul>
+        <li>Information Retrieval (CSC413)</li>
+        <li>Database Administrator (CSC414)</li>
+        <li>Software Project Management (CSC415)</li>
+        <li>Network Security (CSC416)</li>
+        <li>Digital System Design (CSC417)</li>
+        <li>International Marketing (MGT418)</li>
+      </ul>
+    </div>
+    </section>
+
+    <!-- Semester VIII -->
+    <section id="sem8" class="mb-5 p-3" style="background: var(--background); border-radius: 1.2rem; box-shadow: 0 2px 8px var(--card-border, #393E46, 0.04);">
+      <h2 class="mb-4">8th Semester Subjects</h2>
+      <div class="row g-4">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Advanced Database</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC461</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Internship</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>CSC462</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 6</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 200</b></span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Elective IV</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>Elective</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div><div class="mt-2"><span class="badge bg-info">Elective</span></div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h5 class="card-title">Elective V</h5><div class="d-flex align-items-center mb-2"><span class="me-3"><i class="bi bi-journal-code"></i> <b>Elective</b></span><span><i class="bi bi-journal-bookmark"></i> <b>Credit: 3</b></span><span><i class="bi bi-award"></i> <b>Full Marks: 100</b></span></div><div class="mt-2"><span class="badge bg-info">Elective</span></div></div></div></div>
+    </div>
+    <div class="mb-4 ms-2">
+      <strong>List of Electives:</strong>
+      <ul>
+        <li>Advanced Networking with IPV6 (CSC463)</li>
+        <li>Distributed Networking (CSC464)</li>
+        <li>Game Technology (CSC465)</li>
+        <li>Distributed and Object-Oriented Database (CSC466)</li>
+        <li>Introduction to Cloud Computing (CSC467)</li>
+        <li>Geographical Information System (CSC468)</li>
+        <li>Decision Support System and Expert System (CSC469)</li>
+        <li>Mobile Application Development (CSC470)</li>
+        <li>Real-Time Systems (CSC471)</li>
+        <li>Network and System Administration (CSC472)</li>
+        <li>Embedded Systems Programming (CSC473)</li>
+        <li>International Business Management (MGT474)</li>
+      </ul>
+    </div>
+    </section>
+
+</div>
+{% endblock %} 

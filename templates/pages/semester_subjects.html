@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Semester Subjects - CSIT GOD{% endblock %}
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: var(--background) !important;
+  }
+  .semester-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .semester-badge { display: inline-block; background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%); color: #fff; font-size: 2.2rem; font-weight: 700; border-radius: 1.5rem; padding: 0.5rem 2.2rem; margin-bottom: 0.7rem; box-shadow: 0 2px 12px rgba(252, 211, 77, 0.10); font-family: 'Poppins', sans-serif; }
+  .semester-subtitle { color: #374151; font-size: 1.15rem; font-family: 'Inter', sans-serif; margin-bottom: 2.2rem; }
+  .card {
+    border: none;
+    border-radius: 1.2rem;
+    box-shadow: 0 2px 12px rgba(77, 168, 218, 0.10);
+    background: var(--secondary);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 210px;
+    justify-content: space-between;
+  }
+  .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+  .card-divider {
+    border-top: 2px solid var(--accent);
+    margin: 0 1rem 0.5rem 1rem;
+  }
+  .card-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem 1rem 1rem;
+    width: 100%;
+  }
+  .card-code {
+    color: #222831;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-footer {
+    border-top: none;
+    background: transparent;
+    text-align: right;
+    padding: 0.5rem 1rem 1rem 1rem;
+  }
+  .card-title {
+    color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+  }
+  .card-text {
+    color: #374151;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .d-flex span { color: #f59e0b; font-size: 0.98rem; margin-right: 1.2rem; font-family: 'Inter', sans-serif; }
+  .btn-primary {
+    background: var(--accent) !important;
+    border: 2px solid var(--accent-hover);
+    color: #111 !important;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 0.5rem 1.3rem;
+    border-radius: 2.5rem;
+    box-shadow: 0 4px 16px 0 rgba(0, 173, 181, 0.10);
+    letter-spacing: 0.5px;
+    transition: none;
+    margin: 0;
+    display: inline-block;
+    z-index: 1;
+  }
+  .btn-primary:hover {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 8px 32px 0 rgba(0, 173, 181, 0.28);
+  }
+  .bi-star { color: #f59e0b; font-size: 1.2rem; }
+  @media (max-width: 767px) { .card-title { font-size: 1.1rem; } .card-text { font-size: 0.95rem; } .semester-badge { font-size: 1.3rem; padding: 0.4rem 1.2rem; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container py-4" style="padding-top: 100px;">
+    <div class="semester-header" style="margin-top: 110px;">
+        <span class="semester-badge">{{ semester.name }}</span>
+        <div class="semester-subtitle">Explore all subjects and resources for the {{ semester.name }}</div>
+    </div>
+    <div class="row g-4">
+        {% for subject in subjects %}
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ subject.name }}</h5>
+                    <p class="card-text">{{ subject.description }}</p>
+                </div>
+                <div class="card-divider"></div>
+                <div class="card-bottom-row">
+                    <span class="card-code"><i class="bi bi-journal-code"></i> {{ subject.code|default:'-' }}</span>
+                    <a href="{% url 'subject_detail' slug=subject.slug %}" class="btn btn-primary">Explore Chapters <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12"><div class="alert alert-warning">No subjects found for this semester.</div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %} 

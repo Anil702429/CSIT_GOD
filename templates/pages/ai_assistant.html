@@ -1,0 +1,3237 @@
+{% extends 'base.html' %}
+{% block title %}AI Assistant - CSIT GOD{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Force navbar to use light theme like home page - OVERRIDE ALL DARK THEMES */
+    .sunrise-navbar {
+        background: rgba(255,255,255,0.95) !important;
+        backdrop-filter: blur(10px) !important;
+        box-shadow: 0 2px 20px rgba(0,0,0,0.1) !important;
+        font-family: 'Poppins', 'Segoe UI', Arial, sans-serif !important;
+        color: #1e293b !important;
+    }
+    
+    /* Override base template navbar styles */
+    .navbar {
+        background: rgba(255,255,255,0.95) !important;
+        backdrop-filter: blur(10px) !important;
+        box-shadow: 0 2px 20px rgba(0,0,0,0.1) !important;
+    }
+    
+    .navbar-brand {
+        color: #1e293b !important;
+    }
+    
+    .sunrise-navbar * {
+        color: inherit !important;
+    }
+    
+    .sunrise-navbar .navbar-brand {
+        font-weight: 700 !important;
+        font-size: 1.5rem !important;
+        color: #1e293b !important;
+    }
+    
+    .sunrise-navbar .nav-link {
+        color: #374151 !important;
+        font-weight: 500 !important;
+        font-family: 'Inter', Arial, sans-serif !important;
+        transition: color 0.2s !important;
+        background: transparent !important;
+    }
+    
+    .sunrise-navbar .nav-link.active, 
+    .sunrise-navbar .nav-link:hover {
+        color: #ef4444 !important;
+        background: transparent !important;
+    }
+    
+    .sunrise-navbar .dropdown-menu {
+        border-radius: 1rem !important;
+        box-shadow: 0 2px 12px rgba(252, 211, 77, 0.10) !important;
+        background: white !important;
+        border: 1px solid rgba(0,0,0,0.1) !important;
+    }
+    
+    .sunrise-navbar .dropdown-item {
+        color: #374151 !important;
+        background: transparent !important;
+    }
+    
+    .sunrise-navbar .dropdown-item:hover {
+        background: #f3f4f6 !important;
+        color: #1e293b !important;
+    }
+    
+    .sunrise-navbar .dropdown-item:active {
+        background: #fcd34d !important;
+        color: #1e293b !important;
+    }
+    
+    /* Override any dark theme inheritance */
+    .sunrise-navbar .navbar-toggler {
+        border-color: #d1d5db !important;
+        background: transparent !important;
+    }
+    
+    .sunrise-navbar .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(55, 65, 81, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    }
+    
+    /* Match exact spacing from home page navbar */
+    .sunrise-navbar .navbar-nav {
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    .sunrise-navbar .nav-item {
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    .sunrise-navbar .nav-link {
+        padding: 0.5rem 0.75rem !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        display: flex !important;
+        align-items: center !important;
+        height: 100% !important;
+    }
+    
+    .sunrise-navbar .dropdown .nav-link {
+        padding: 0.5rem 0.75rem !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    /* Override any Bootstrap default spacing */
+    .navbar-nav {
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .nav-item {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 0.75rem !important;
+        margin: 0 !important;
+    }
+    
+    /* Ensure navbar container has proper spacing */
+    .navbar .container {
+        padding: 0 1rem !important;
+    }
+    
+    .navbar-collapse {
+        justify-content: flex-end !important;
+    }
+    
+    /* Ensure compact spacing on all screen sizes */
+    @media (min-width: 992px) {
+        .sunrise-navbar .navbar-nav {
+            gap: 0 !important;
+        }
+        
+        .sunrise-navbar .nav-link {
+            padding: 0.5rem 0.75rem !important;
+        }
+    }
+    
+    @media (max-width: 991.98px) {
+        .sunrise-navbar .navbar-nav {
+            gap: 0 !important;
+            margin-top: 0.5rem !important;
+        }
+        
+        .sunrise-navbar .nav-link {
+            padding: 0.5rem 0.75rem !important;
+            margin: 0.25rem 0 !important;
+        }
+    }
+    
+    /* AI Assistant specific styles */
+    body {
+        background: #343541;
+        color: #ececf1;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        padding-top: 76px; /* Account for navbar height */
+    }
+    
+    .chatgpt-container {
+        display: flex;
+        height: calc(100vh - 76px); /* Subtract navbar height */
+        width: 100%;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+        width: 260px;
+        background: #202123;
+        border-right: 1px solid #4a4b53;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        height: calc(100vh - 76px); /* Subtract navbar height */
+        z-index: 1000;
+        top: 76px; /* Position below navbar */
+    }
+    
+    .sidebar-header {
+        padding: 16px;
+        border-bottom: 1px solid #4a4b53;
+    }
+    
+    .new-chat-btn {
+        width: 100%;
+        padding: 12px 16px;
+        background: #343541;
+        border: 1px solid #565869;
+        border-radius: 6px;
+        color: #ececf1;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+    
+    .new-chat-btn:hover {
+        background: #40414f;
+        border-color: #19c37d;
+        transform: translateY(-1px);
+    }
+    
+    .sidebar-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Custom scrollbar for sidebar */
+    .sidebar-content::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    .sidebar-content::-webkit-scrollbar-track {
+        background: #1a1b1e;
+        border-radius: 3px;
+    }
+    
+    .sidebar-content::-webkit-scrollbar-thumb {
+        background: #4a4b53;
+        border-radius: 3px;
+        transition: background 0.2s;
+    }
+    
+    .sidebar-content::-webkit-scrollbar-thumb:hover {
+        background: #565869;
+    }
+    
+    .chat-history {
+        margin-top: 8px;
+    }
+    
+    .chat-item {
+        padding: 10px 12px;
+        margin: 2px 0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #ececf1;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0.8;
+        position: relative;
+    }
+    
+    .chat-item:hover {
+        background: #2a2b32;
+        opacity: 1;
+    }
+    
+    .chat-item.active {
+        background: #343541;
+        opacity: 1;
+    }
+    
+    .chat-item .delete-chat-btn {
+        position: absolute;
+        right: 8px;
+        background: transparent;
+        border: none;
+        color: #8e8ea0;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        opacity: 0;
+        transition: all 0.2s;
+        font-size: 12px;
+    }
+    
+    .chat-item:hover .delete-chat-btn {
+        opacity: 1;
+    }
+    
+    .chat-item .delete-chat-btn:hover {
+        background: #dc3545;
+        color: white;
+    }
+    
+    .sidebar-footer {
+        padding: 16px;
+        border-top: 1px solid #4a4b53;
+    }
+    
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: #343541;
+        font-size: 14px;
+        color: #ececf1;
+        border: 1px solid #565869;
+    }
+    
+    /* Main Chat Area */
+    .main-chat {
+        flex: 1;
+        margin-left: 260px;
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 76px); /* Subtract navbar height */
+    }
+    
+    .chat-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #4a4b53;
+        background: #343541;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+    }
+    
+    .chat-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #ececf1;
+    }
+    
+    .chat-actions {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .action-btn {
+        padding: 6px 10px;
+        background: transparent;
+        border: 1px solid #565869;
+        border-radius: 6px;
+        color: #ececf1;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    
+    .action-btn:hover {
+        background: #40414f;
+        border-color: #19c37d;
+    }
+    
+    /* Messages Container */
+    .messages-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0;
+        background: #343541;
+        min-height: 0;
+        padding-bottom: 120px; /* Account for fixed input area */
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+    
+    /* Custom scrollbar styling */
+    .messages-container::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    .messages-container::-webkit-scrollbar-track {
+        background: #2a2b32;
+        border-radius: 4px;
+    }
+    
+    .messages-container::-webkit-scrollbar-thumb {
+        background: #565869;
+        border-radius: 4px;
+        transition: background 0.2s;
+    }
+    
+    .messages-container::-webkit-scrollbar-thumb:hover {
+        background: #6b7280;
+    }
+    
+    /* Message Layout */
+    .message {
+        display: flex;
+        padding: 20px 0;
+        position: relative;
+        border-bottom: 1px solid #4a4b53;
+    }
+    
+    .message.user {
+        background: #444654;
+    }
+    
+    .message.assistant {
+        background: #343541;
+    }
+    
+    .message:last-child {
+        border-bottom: none;
+    }
+    
+    /* Message Avatar */
+    .message-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+        margin-right: 16px;
+        flex-shrink: 0;
+    }
+    
+    .message.user .message-avatar {
+        background: #19c37d;
+        color: white;
+    }
+    
+    .message.assistant .message-avatar {
+        background: #19c37d;
+        color: white;
+    }
+    
+    /* Message Content */
+    .message-content {
+        flex: 1;
+        max-width: 800px;
+        line-height: 1.6;
+        color: #ececf1;
+        font-size: 16px;
+        position: relative;
+    }
+    
+    .message-content p {
+        margin: 0 0 16px 0;
+    }
+    
+    .message-content p:last-child {
+    }
+    
+    /* Markdown formatting styles */
+    .message-content ul, .message-content ol {
+        margin: 10px 0;
+        padding-left: 25px;
+    }
+    
+    .message-content ul li, .message-content ol li {
+        margin: 5px 0;
+    }
+    
+    .message-content strong {
+        font-weight: 600;
+    }
+    
+    .markdown-table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 15px 0;
+        font-size: 0.9em;
+    }
+    
+    .markdown-table th {
+        background-color: #19c37d;
+        color: white;
+        font-weight: 600;
+        padding: 8px 12px;
+        text-align: left;
+    }
+    
+    .markdown-table td {
+        border: 1px solid #4a4b53;
+        padding: 8px 12px;
+    }
+    
+    .markdown-table tr:nth-child(even) {
+        background-color: #444654;
+    }
+        margin-bottom: 0;
+    }
+    
+    .message-content ul, .message-content ol {
+        margin: 16px 0;
+        padding-left: 20px;
+    }
+    
+    .message-content li {
+        margin: 8px 0;
+    }
+    
+    .message-content strong {
+        color: #ececf1;
+        font-weight: 600;
+    }
+    
+    /* Code blocks */
+    .code-block {
+        background: #1e1e1e;
+        border: 1px solid #4a4b53;
+        border-radius: 6px;
+        padding: 16px;
+        margin: 16px 0;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 14px;
+        overflow-x: auto;
+        position: relative;
+    }
+    
+    .code-block::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #10a37f, #19c37d);
+        border-radius: 6px 6px 0 0;
+    }
+    
+    /* Input Area */
+    .input-area {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #343541;
+        padding: 20px;
+        border-top: 1px solid #4a4b53;
+        z-index: 100;
+    }
+    
+    .input-form {
+        max-width: 768px;
+        margin: 0 auto;
+        position: relative;
+    }
+    
+    .input-container {
+        position: relative;
+        background: #40414f;
+        border: 1px solid #565869;
+        border-radius: 12px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        transition: border-color 0.2s;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .input-container:focus-within {
+        border-color: #19c37d;
+        box-shadow: 0 0 0 2px rgba(25, 195, 125, 0.1);
+    }
+    
+    .message-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #ececf1;
+        font-size: 16px;
+        line-height: 1.5;
+        resize: none;
+        min-height: 24px;
+        max-height: 200px;
+        font-family: inherit;
+        padding: 0;
+    }
+    
+    .message-input::placeholder {
+        color: #8e8ea0;
+    }
+    
+    .send-btn {
+        background: #19c37d;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+    
+    .send-btn:hover {
+        background: #1a7f64;
+        transform: scale(1.05);
+    }
+    
+    .send-btn:disabled {
+        background: #565869;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .send-btn i {
+        font-size: 14px;
+    }
+    
+    /* Message Actions */
+    .message-actions {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: none;
+        gap: 4px;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    
+    .message:hover .message-actions {
+        display: flex;
+        opacity: 1;
+    }
+    
+    .action-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        border-radius: 4px;
+        color: #d1d5db;
+        padding: 4px 8px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .action-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+    
+    /* Code Block Styling */
+    .code-block {
+        background: #1e1e1e;
+        border-radius: 8px;
+        padding: 16px;
+        margin: 12px 0;
+        position: relative;
+        border: 1px solid #404040;
+    }
+    
+    .code-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #404040;
+    }
+    
+    .code-language {
+        color: #d1d5db;
+        font-size: 12px;
+        font-weight: 500;
+    }
+    
+    .copy-code-btn {
+        background: #404040;
+        border: none;
+        border-radius: 4px;
+        color: #d1d5db;
+        padding: 4px 8px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .copy-code-btn:hover {
+        background: #19c37d;
+        color: white;
+    }
+    
+    .copy-code-btn.copied {
+        background: #19c37d;
+        color: white;
+    }
+    
+    .code-content {
+        color: #e5e7eb;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-x: auto;
+    }
+    
+    /* Inline Code */
+    .inline-code {
+        background: #404040;
+        color: #e5e7eb;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 0.9em;
+    }
+    
+    /* Typing Indicator */
+    .typing-indicator {
+        display: flex;
+        align-items: flex-start;
+        padding: 20px 0;
+        background: #343541;
+        border-bottom: 1px solid #4a4b53;
+        position: relative;
+    }
+    
+    .typing-content {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #d1d5db;
+        font-size: 14px;
+        margin-left: 16px;
+    }
+    
+    .typing-dots {
+        display: flex;
+        gap: 2px;
+    }
+    
+    .typing-dot {
+        width: 4px;
+        height: 4px;
+        background: #d1d5db;
+        border-radius: 50%;
+        animation: typing 1.4s infinite ease-in-out;
+    }
+    
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    
+    @keyframes typing {
+        0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+        40% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Message Timestamp */
+    .message-timestamp {
+        font-size: 11px;
+        color: #6b7280;
+        margin-top: 4px;
+        opacity: 0.7;
+    }
+    
+    /* Regenerate Button */
+    .regenerate-btn {
+        background: #404040;
+        border: 1px solid #565869;
+        border-radius: 6px;
+        color: #d1d5db;
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 16px auto;
+    }
+    
+    .regenerate-btn:hover {
+        background: #565869;
+        border-color: #6b7280;
+    }
+    
+    /* Stop Generation Button */
+    .stop-btn {
+        background: #dc2626;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px auto;
+        position: absolute;
+        bottom: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+    }
+    
+    .stop-btn:hover {
+        background: #b91c1c;
+    }
+    
+    /* Message Status */
+    .message-status {
+        font-size: 11px;
+        color: #6b7280;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    
+    .status-icon {
+        width: 12px;
+        height: 12px;
+    }
+    
+    /* Keyboard Shortcuts */
+    .shortcuts-hint {
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: #d1d5db;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 12px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+        z-index: 1000;
+    }
+    
+    .shortcuts-hint.show {
+        opacity: 1;
+    }
+    
+    /* Welcome Screen */
+    .welcome-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        text-align: center;
+        padding: 40px 20px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .welcome-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #ececf1;
+    }
+    
+    .welcome-subtitle {
+        font-size: 16px;
+        color: #8e8ea0;
+        margin-bottom: 32px;
+        max-width: 500px;
+        line-height: 1.5;
+    }
+    
+    .suggestion-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 12px;
+        max-width: 600px;
+        width: 100%;
+    }
+    
+    .suggestion-card {
+        background: #40414f;
+        border: 1px solid #565869;
+        border-radius: 8px;
+        padding: 12px;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-align: left;
+        font-size: 14px;
+    }
+    
+    .suggestion-card:hover {
+        background: #4a4b53;
+        border-color: #19c37d;
+    }
+    
+    .suggestion-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #ececf1;
+    }
+    
+    .suggestion-desc {
+        font-size: 12px;
+        color: #8e8ea0;
+        line-height: 1.4;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+        
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        
+        .main-chat {
+            margin-left: 0;
+        }
+        
+        .input-area {
+            left: 0;
+            bottom: 60px;
+        }
+        
+        .suggestion-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    /* Hide the links section and footer navigation for AI assistant page */
+    .links-section {
+        display: none !important;
+    }
+    
+    .footer .col-lg-4 {
+        display: none !important;
+    }
+    
+    .footer hr {
+        display: none !important;
+    }
+    
+    .footer .copyright {
+        display: block !important;
+    }
+
+    /* Scroll to top button */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 140px;
+        right: 20px;
+        background: #19c37d;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        z-index: 200;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .scroll-to-top:hover {
+        background: #1a7f64;
+        transform: scale(1.1);
+    }
+    
+    .scroll-to-top.show {
+        display: flex;
+    }
+
+    /* Message Reactions */
+    .message-reactions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    
+    .message:hover .message-reactions {
+        opacity: 1;
+    }
+    
+    .reaction-btn {
+        background: transparent;
+        border: none;
+        border-radius: 6px;
+        color: #8e8ea0;
+        padding: 6px 8px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 32px;
+        height: 32px;
+    }
+    
+    .reaction-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #d1d5db;
+    }
+    
+    .reaction-btn.active {
+        background: rgba(25, 195, 125, 0.1);
+        color: #19c37d;
+    }
+    
+    .reaction-btn.active.thumbs-down {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+    
+    /* Conversation Export */
+    .export-btn {
+        background: #404040;
+        border: 1px solid #565869;
+        border-radius: 6px;
+        color: #d1d5db;
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px;
+    }
+    
+    .export-btn:hover {
+        background: #565869;
+        border-color: #6b7280;
+    }
+    
+    /* Message Search */
+    .search-container {
+        padding: 12px;
+        border-bottom: 1px solid #4a4b53;
+    }
+    
+    .search-input {
+        width: 100%;
+        background: #404040;
+        border: 1px solid #565869;
+        border-radius: 6px;
+        color: #d1d5db;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    
+    .search-input:focus {
+        outline: none;
+        border-color: #19c37d;
+    }
+    
+    /* Message Highlighting */
+    .message.highlighted {
+        background: rgba(25, 195, 125, 0.1);
+        border-left: 3px solid #19c37d;
+    }
+    
+    /* Loading States */
+    .loading-spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #404040;
+        border-radius: 50%;
+        border-top-color: #19c37d;
+        animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .input-area {
+            padding: 16px;
+        }
+        
+        .input-form {
+            max-width: 100%;
+        }
+        
+        .input-container {
+            padding: 10px 12px;
+        }
+        
+        .message-input {
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+        
+        .send-btn {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .send-btn i {
+            font-size: 12px;
+        }
+    }
+    
+    /* Sidebar responsive adjustments */
+    @media (max-width: 1024px) {
+        .input-area {
+            left: 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="chatgpt-container">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="new-chat-btn" onclick="startNewChat()">
+                <i class="fas fa-plus"></i>
+                New Chat
+            </button>
+        </div>
+        
+        <div class="sidebar-content">
+            <!-- Search Conversations -->
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchConversations" placeholder="Search conversations..." onkeyup="searchConversations(this.value)">
+            </div>
+            
+            <!-- Export Button -->
+            <button class="export-btn" onclick="exportConversations()">
+                <i class="fas fa-download"></i> Export All
+            </button>
+            
+            <!-- Chat History -->
+            <div id="chatHistory">
+                <!-- Chat history items will be populated here -->
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>CSIT Student</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Chat Area -->
+    <div class="main-chat">
+        <div class="chat-header">
+            <div class="chat-title">CSIT AI Assistant</div>
+            <div class="chat-actions">
+                <button class="action-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="action-btn" onclick="clearChat()">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-title">
+                    <i class="fas fa-robot me-2"></i>CSIT AI Assistant
+                </div>
+                <div class="welcome-subtitle">
+                    Your intelligent study companion for CSIT subjects. Ask me anything about programming, algorithms, databases, networks, and more.
+                </div>
+                <div class="suggestion-grid">
+                    <div class="suggestion-card" onclick="askQuestion('I don\'t understand object-oriented programming, can you help?')">
+                        <div class="suggestion-title">🤖 Help with OOP</div>
+                        <div class="suggestion-desc">Get clear explanations of object-oriented programming concepts</div>
+                    </div>
+                    <div class="suggestion-card" onclick="askQuestion('What\'s the best way to learn data structures?')">
+                        <div class="suggestion-title">📊 Data Structures</div>
+                        <div class="suggestion-desc">Learn about arrays, linked lists, stacks, and queues</div>
+                    </div>
+                    <div class="suggestion-card" onclick="askQuestion('I\'m struggling with algorithms, any tips?')">
+                        <div class="suggestion-title">🧠 Algorithm Help</div>
+                        <div class="suggestion-desc">Understand sorting, searching, and algorithm complexity</div>
+                    </div>
+                    <div class="suggestion-card" onclick="askQuestion('How do I prepare for my database exam?')">
+                        <div class="suggestion-title">🗄️ Database Prep</div>
+                        <div class="suggestion-desc">Study tips and concepts for database management</div>
+                    </div>
+                    <div class="suggestion-card" onclick="askQuestion('Can you explain networks in simple terms?')">
+                        <div class="suggestion-title">🌐 Computer Networks</div>
+                        <div class="suggestion-desc">Understand OSI model, TCP/IP, and network protocols</div>
+                    </div>
+                    <div class="suggestion-card" onclick="askQuestion('I need study tips for CSIT, I\'m feeling overwhelmed')">
+                        <div class="suggestion-title">💪 Study Motivation</div>
+                        <div class="suggestion-desc">Get personalized study strategies and motivation</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Messages will be added here -->
+        </div>
+        
+        <!-- Typing Indicator -->
+        <div id="typingIndicator" class="typing-indicator" style="display: none;">
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="typing-content">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Input Area -->
+    <div class="input-area">
+        <form id="aiForm" class="input-form">
+            <div class="input-container">
+                <textarea 
+                    id="messageInput" 
+                    class="message-input" 
+                    placeholder="Message CSIT AI Assistant..." 
+                    rows="1"
+                    maxlength="4000"
+                ></textarea>
+                <button type="submit" id="sendBtn" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+        
+        <!-- Stop Generation Button -->
+        <button class="stop-btn" id="stopBtn" onclick="stopGeneration()" style="display: none;">
+            <i class="fas fa-stop"></i> Stop generating
+        </button>
+    </div>
+</div>
+
+<!-- Scroll to top button -->
+<button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Keyboard shortcuts hint -->
+<div class="shortcuts-hint" id="shortcutsHint">
+    <strong>Keyboard Shortcuts:</strong> Ctrl+Enter to send, Ctrl+K to focus, Esc to clear
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let isTyping = false;
+let conversationHistory = [];
+let userContext = {
+    name: '',
+    level: 'beginner',
+    subjects: [],
+    preferences: []
+};
+
+// Enhanced Conversation Storage System (ChatGPT-like)
+class ConversationStorage {
+    constructor() {
+        this.storageKey = 'csit_ai_conversations';
+        this.currentConversationId = null;
+        this.maxConversations = 50; // Limit to prevent storage issues
+    }
+    
+    // Generate unique conversation ID
+    generateConversationId() {
+        return 'conv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    }
+    
+    // Save conversation to localStorage
+    saveConversation(conversationId, title, messages) {
+        try {
+            const conversations = this.getAllConversations();
+            const conversation = {
+                id: conversationId,
+                title: title || this.generateTitle(messages),
+                messages: messages,
+                timestamp: new Date().toISOString(),
+                lastUpdated: new Date().toISOString(),
+                messageCount: messages.length
+            };
+            
+            conversations[conversationId] = conversation;
+            
+            // Enforce conversation limit
+            this.enforceConversationLimit(conversations);
+            
+            localStorage.setItem(this.storageKey, JSON.stringify(conversations));
+            return true;
+        } catch (error) {
+            console.error('Error saving conversation:', error);
+            return false;
+        }
+    }
+    
+    // Get all conversations
+    getAllConversations() {
+        try {
+            const stored = localStorage.getItem(this.storageKey);
+            return stored ? JSON.parse(stored) : {};
+        } catch (error) {
+            console.error('Error loading conversations:', error);
+            return {};
+        }
+    }
+    
+    // Get specific conversation
+    getConversation(conversationId) {
+        const conversations = this.getAllConversations();
+        return conversations[conversationId] || null;
+    }
+    
+    // Update conversation
+    updateConversation(conversationId, messages) {
+        try {
+            const conversations = this.getAllConversations();
+            if (conversations[conversationId]) {
+                conversations[conversationId].messages = messages;
+                conversations[conversationId].lastUpdated = new Date().toISOString();
+                conversations[conversationId].messageCount = messages.length;
+                
+                // Update title if it's still the default
+                if (conversations[conversationId].title === 'New Chat' && messages.length > 0) {
+                    conversations[conversationId].title = this.generateTitle(messages);
+                }
+                
+                localStorage.setItem(this.storageKey, JSON.stringify(conversations));
+                return true;
+            }
+            return false;
+        } catch (error) {
+            console.error('Error updating conversation:', error);
+            return false;
+        }
+    }
+    
+    // Delete conversation
+    deleteConversation(conversationId) {
+        try {
+            const conversations = this.getAllConversations();
+            delete conversations[conversationId];
+            localStorage.setItem(this.storageKey, JSON.stringify(conversations));
+            return true;
+        } catch (error) {
+            console.error('Error deleting conversation:', error);
+            return false;
+        }
+    }
+    
+    // Clear all conversations
+    clearAllConversations() {
+        try {
+            localStorage.removeItem(this.storageKey);
+            return true;
+        } catch (error) {
+            console.error('Error clearing conversations:', error);
+            return false;
+        }
+    }
+    
+    // Generate conversation title from messages
+    generateTitle(messages) {
+        if (!messages || messages.length === 0) return 'New Chat';
+        
+        // Find the first user message
+        const firstUserMessage = messages.find(msg => msg.role === 'user');
+        if (!firstUserMessage) return 'New Chat';
+        
+        let title = firstUserMessage.content;
+        
+        // Clean up the title
+        title = title.replace(/[^\w\s]/g, ''); // Remove special characters
+        title = title.trim();
+        
+        // Limit length
+        if (title.length > 50) {
+            title = title.substring(0, 47) + '...';
+        }
+        
+        // If title is too short, add more context
+        if (title.length < 10 && messages.length > 1) {
+            const secondUserMessage = messages.find((msg, index) => index > 0 && msg.role === 'user');
+            if (secondUserMessage) {
+                const additionalText = secondUserMessage.content.substring(0, 20).replace(/[^\w\s]/g, '');
+                title = title + ' - ' + additionalText;
+                if (title.length > 50) {
+                    title = title.substring(0, 47) + '...';
+                }
+            }
+        }
+        
+        return title || 'New Chat';
+    }
+    
+    // Enforce conversation limit
+    enforceConversationLimit(conversations) {
+        const conversationArray = Object.values(conversations);
+        if (conversationArray.length > this.maxConversations) {
+            // Sort by last updated and remove oldest
+            conversationArray.sort((a, b) => new Date(a.lastUpdated) - new Date(b.lastUpdated));
+            const toRemove = conversationArray.slice(0, conversationArray.length - this.maxConversations);
+            
+            toRemove.forEach(conv => {
+                delete conversations[conv.id];
+            });
+        }
+    }
+    
+    // Get conversation statistics
+    getStats() {
+        const conversations = this.getAllConversations();
+        const conversationArray = Object.values(conversations);
+        
+        return {
+            totalConversations: conversationArray.length,
+            totalMessages: conversationArray.reduce((sum, conv) => sum + conv.messageCount, 0),
+            oldestConversation: conversationArray.length > 0 ? 
+                new Date(Math.min(...conversationArray.map(c => new Date(c.timestamp)))) : null,
+            newestConversation: conversationArray.length > 0 ? 
+                new Date(Math.max(...conversationArray.map(c => new Date(c.timestamp)))) : null
+        };
+    }
+    
+    // Export conversations
+    exportConversations() {
+        const conversations = this.getAllConversations();
+        return {
+            conversations: conversations,
+            exportDate: new Date().toISOString(),
+            version: '1.0',
+            stats: this.getStats()
+        };
+    }
+    
+    // Import conversations
+    importConversations(data) {
+        try {
+            if (data.conversations && typeof data.conversations === 'object') {
+                localStorage.setItem(this.storageKey, JSON.stringify(data.conversations));
+                return true;
+            }
+            return false;
+        } catch (error) {
+            console.error('Error importing conversations:', error);
+            return false;
+        }
+    }
+}
+
+// Initialize conversation storage
+const conversationStorage = new ConversationStorage();
+
+// NLP Processing Functions
+class NLPProcessor {
+    constructor() {
+        this.intents = {
+            'greeting': ['hello', 'hi', 'hey', 'good morning', 'good afternoon'],
+            'farewell': ['bye', 'goodbye', 'see you', 'thank you', 'thanks'],
+            'help_request': ['help', 'confused', 'don\'t understand', 'struggling', 'difficult'],
+            'explanation_request': ['explain', 'what is', 'how does', 'tell me about', 'define'],
+            'example_request': ['example', 'show me', 'demonstrate', 'code example'],
+            'study_advice': ['study', 'learn', 'prepare', 'exam', 'test', 'assignment'],
+            'programming_help': ['code', 'program', 'debug', 'error', 'syntax'],
+            'motivation': ['motivated', 'overwhelmed', 'stressed', 'tired', 'difficult'],
+            'comparison': ['difference', 'compare', 'vs', 'versus', 'which is better'],
+            'complexity': ['complex', 'simple', 'easy', 'hard', 'difficult', 'advanced']
+        };
+        
+        this.entities = {
+            'programming_languages': ['java', 'c++', 'python', 'c', 'javascript', 'php'],
+            'subjects': ['oop', 'data structures', 'algorithms', 'database', 'networks', 'os'],
+            'concepts': ['inheritance', 'polymorphism', 'encapsulation', 'abstraction', 'sorting', 'searching'],
+            'difficulty_levels': ['beginner', 'intermediate', 'advanced', 'expert'],
+            'emotions': ['confused', 'frustrated', 'excited', 'worried', 'confident']
+        };
+        
+        this.sentimentKeywords = {
+            'positive': ['good', 'great', 'excellent', 'amazing', 'wonderful', 'love', 'like', 'easy', 'clear'],
+            'negative': ['bad', 'terrible', 'awful', 'hate', 'difficult', 'confused', 'frustrated', 'overwhelmed'],
+            'neutral': ['okay', 'fine', 'normal', 'average', 'standard']
+        };
+    }
+    
+    detectIntent(message) {
+        const lowerMessage = message.toLowerCase();
+        for (const [intent, keywords] of Object.entries(this.intents)) {
+            for (const keyword of keywords) {
+                if (lowerMessage.includes(keyword)) {
+                    return intent;
+                }
+            }
+        }
+        return 'general_query';
+    }
+    
+    extractEntities(message) {
+        const lowerMessage = message.toLowerCase();
+        const extracted = {};
+        
+        for (const [entityType, entities] of Object.entries(this.entities)) {
+            extracted[entityType] = [];
+            for (const entity of entities) {
+                if (lowerMessage.includes(entity)) {
+                    extracted[entityType].push(entity);
+                }
+            }
+        }
+        
+        // Enhanced entity detection for better matching
+        if (lowerMessage.includes('data structure') || lowerMessage.includes('data structures')) {
+            if (!extracted.subjects) extracted.subjects = [];
+            extracted.subjects.push('data structures');
+        }
+        
+        if (lowerMessage.includes('object oriented') || lowerMessage.includes('oop')) {
+            if (!extracted.subjects) extracted.subjects = [];
+            extracted.subjects.push('oop');
+        }
+        
+        if (lowerMessage.includes('algorithm') || lowerMessage.includes('algorithms')) {
+            if (!extracted.subjects) extracted.subjects = [];
+            extracted.subjects.push('algorithms');
+        }
+        
+        if (lowerMessage.includes('database') || lowerMessage.includes('dbms')) {
+            if (!extracted.subjects) extracted.subjects = [];
+            extracted.subjects.push('database');
+        }
+        
+        if (lowerMessage.includes('network') || lowerMessage.includes('networks')) {
+            if (!extracted.subjects) extracted.subjects = [];
+            extracted.subjects.push('networks');
+        }
+        
+        return extracted;
+    }
+    
+    analyzeSentiment(message) {
+        const lowerMessage = message.toLowerCase();
+        let positiveScore = 0;
+        let negativeScore = 0;
+        let neutralScore = 0;
+        
+        for (const word of this.sentimentKeywords.positive) {
+            if (lowerMessage.includes(word)) positiveScore++;
+        }
+        for (const word of this.sentimentKeywords.negative) {
+            if (lowerMessage.includes(word)) negativeScore++;
+        }
+        for (const word of this.sentimentKeywords.neutral) {
+            if (lowerMessage.includes(word)) neutralScore++;
+        }
+        
+        if (positiveScore > negativeScore && positiveScore > neutralScore) return 'positive';
+        if (negativeScore > positiveScore && negativeScore > neutralScore) return 'negative';
+        return 'neutral';
+    }
+    
+    understandContext(message, history) {
+        const intent = this.detectIntent(message);
+        const entities = this.extractEntities(message);
+        const sentiment = this.analyzeSentiment(message);
+        
+        if (entities.subjects.length > 0) {
+            userContext.subjects = [...new Set([...userContext.subjects, ...entities.subjects])];
+        }
+        if (entities.difficulty_levels.length > 0) {
+            userContext.level = entities.difficulty_levels[0];
+        }
+        
+        return {
+            intent,
+            entities,
+            sentiment,
+            context: userContext
+        };
+    }
+    
+    detectQuestionType(message) {
+        const lowerMessage = message.toLowerCase();
+        
+        if (lowerMessage.includes('what is') || lowerMessage.includes('define')) return 'definition';
+        if (lowerMessage.includes('how') || lowerMessage.includes('explain')) return 'explanation';
+        if (lowerMessage.includes('example') || lowerMessage.includes('show me')) return 'example';
+        if (lowerMessage.includes('difference') || lowerMessage.includes('compare')) return 'comparison';
+        if (lowerMessage.includes('why') || lowerMessage.includes('reason')) return 'reasoning';
+        if (lowerMessage.includes('when') || lowerMessage.includes('where')) return 'context';
+        
+        return 'general';
+    }
+    
+    // Add the missing analyze method
+    analyze(message) {
+        const intent = this.detectIntent(message);
+        const entities = this.extractEntities(message);
+        const sentiment = this.analyzeSentiment(message);
+        
+        return {
+            intent,
+            entities,
+            sentiment,
+            context: userContext
+        };
+    }
+}
+
+const nlp = new NLPProcessor();
+
+// AI Training System
+class AITrainer {
+    constructor() {
+        this.trainingData = JSON.parse(localStorage.getItem('aiTrainingData') || '{}');
+        this.customResponses = JSON.parse(localStorage.getItem('customResponses') || '{}');
+        this.knowledgeBase = JSON.parse(localStorage.getItem('knowledgeBase') || '{}');
+        this.responseTemplates = JSON.parse(localStorage.getItem('responseTemplates') || '{}');
+    }
+    
+    // Add custom response for specific keywords
+    addCustomResponse(trigger, response, category = 'general') {
+        if (!this.customResponses[category]) {
+            this.customResponses[category] = {};
+        }
+        this.customResponses[category][trigger.toLowerCase()] = response;
+        localStorage.setItem('customResponses', JSON.stringify(this.customResponses));
+    }
+    
+    // Add new knowledge to the AI
+    addKnowledge(topic, content, examples = []) {
+        this.knowledgeBase[topic.toLowerCase()] = {
+            content: content,
+            examples: examples,
+            addedAt: new Date().toISOString()
+        };
+        localStorage.setItem('knowledgeBase', JSON.stringify(this.knowledgeBase));
+    }
+    
+    // Add response template
+    addResponseTemplate(templateName, template, variables = []) {
+        this.responseTemplates[templateName] = {
+            template: template,
+            variables: variables
+        };
+        localStorage.setItem('responseTemplates', JSON.stringify(this.responseTemplates));
+    }
+    
+    // Train the AI with feedback
+    trainWithFeedback(message, response, rating, feedback = '') {
+        const trainingEntry = {
+            message: message,
+            response: response,
+            rating: rating, // 1-5 stars
+            feedback: feedback,
+            timestamp: new Date().toISOString()
+        };
+        
+        if (!this.trainingData.feedback) {
+            this.trainingData.feedback = [];
+        }
+        this.trainingData.feedback.push(trainingEntry);
+        localStorage.setItem('aiTrainingData', JSON.stringify(this.trainingData));
+    }
+    
+    // Get custom response for message
+    getCustomResponse(message, category = 'general') {
+        const lowerMessage = message.toLowerCase();
+        
+        if (this.customResponses[category]) {
+            for (const [trigger, response] of Object.entries(this.customResponses[category])) {
+                if (lowerMessage.includes(trigger)) {
+                    return response;
+                }
+            }
+        }
+        return null;
+    }
+    
+    // Get knowledge for topic
+    getKnowledge(topic) {
+        return this.knowledgeBase[topic.toLowerCase()] || null;
+    }
+    
+    // Get response template
+    getResponseTemplate(templateName, variables = {}) {
+        const template = this.responseTemplates[templateName];
+        if (!template) return null;
+        
+        let response = template.template;
+        for (const [key, value] of Object.entries(variables)) {
+            response = response.replace(new RegExp(`\\{\\{${key}\\}\\}`, 'g'), value);
+        }
+        return response;
+    }
+    
+    // Export training data
+    exportTrainingData() {
+        return {
+            customResponses: this.customResponses,
+            knowledgeBase: this.knowledgeBase,
+            responseTemplates: this.responseTemplates,
+            trainingData: this.trainingData
+        };
+    }
+    
+    // Import training data
+    importTrainingData(data) {
+        if (data.customResponses) this.customResponses = data.customResponses;
+        if (data.knowledgeBase) this.knowledgeBase = data.knowledgeBase;
+        if (data.responseTemplates) this.responseTemplates = data.responseTemplates;
+        if (data.trainingData) this.trainingData = data.trainingData;
+        
+        localStorage.setItem('customResponses', JSON.stringify(this.customResponses));
+        localStorage.setItem('knowledgeBase', JSON.stringify(this.knowledgeBase));
+        localStorage.setItem('responseTemplates', JSON.stringify(this.responseTemplates));
+        localStorage.setItem('aiTrainingData', JSON.stringify(this.trainingData));
+    }
+}
+
+const aiTrainer = new AITrainer();
+
+// Initialize chat functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('aiForm');
+    const input = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const messagesContainer = document.getElementById('messagesContainer');
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    
+    // Auto-resize textarea
+    input.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+    });
+    
+    // Handle form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const message = input.value.trim();
+        if (message && !isTyping) {
+            sendMessage(message);
+            input.value = '';
+            input.style.height = 'auto';
+        }
+    });
+    
+    // Handle Enter key (Shift+Enter for new line)
+    input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            const message = input.value.trim();
+            if (message && !isTyping) {
+                sendMessage(message);
+                input.value = '';
+                input.style.height = 'auto';
+            }
+        }
+    });
+    
+    // Scroll event listener for messages container
+    if (messagesContainer) {
+        messagesContainer.addEventListener('scroll', function() {
+            const scrollTop = this.scrollTop;
+            const scrollHeight = this.scrollHeight;
+            const clientHeight = this.clientHeight;
+            
+            // Show scroll-to-top button when scrolled down
+            if (scrollTop > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+    }
+    
+    // Load chat history on page load
+    updateChatHistory();
+});
+
+function scrollToTop() {
+    const messagesContainer = document.getElementById('messagesContainer');
+    if (messagesContainer) {
+        messagesContainer.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// Helper to get CSRF token from cookies
+function getCSRFToken() {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, 10) === ('csrftoken=')) {
+                cookieValue = decodeURIComponent(cookie.substring(10));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function sendMessage(message, regenerate = false) {
+    const messagesContainer = document.getElementById('messagesContainer');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+
+    // Hide welcome screen on first message
+    if (welcomeScreen && welcomeScreen.style.display !== 'none') {
+        welcomeScreen.style.display = 'none';
+    }
+
+    if (!regenerate) {
+        addMessage(message, 'user');
+        conversationHistory.push({ role: 'user', content: message });
+        if (!conversationStorage.currentConversationId) {
+            conversationStorage.currentConversationId = conversationStorage.generateConversationId();
+            conversationStorage.saveConversation(conversationStorage.currentConversationId, 'New Chat', conversationHistory);
+            updateChatHistory();
+        }
+    }
+
+    // Show typing indicator
+    isTyping = true;
+    showTypingIndicator();
+
+    // Send message to Django backend
+    fetch('/api/ai/chat/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCSRFToken(),
+        },
+        body: JSON.stringify({ message: message })
+    })
+    .then(response => response.json())
+    .then(data => {
+        isTyping = false;
+        hideTypingIndicator();
+        addMessage(data.response, 'assistant');
+        conversationHistory.push({ role: 'assistant', content: data.response });
+        conversationStorage.updateConversation(conversationStorage.currentConversationId, conversationHistory);
+        updateChatHistory();
+    })
+    .catch(error => {
+        isTyping = false;
+        hideTypingIndicator();
+        addMessage("Sorry, there was an error contacting the AI server.", 'assistant');
+        console.error('AI API error:', error);
+    });
+}
+
+function scrollToBottom() {
+    const messagesContainer = document.getElementById('messagesContainer');
+    if (messagesContainer) {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+}
+
+// Auto-scroll to bottom when new messages are added
+function addMessage(content, sender, timestamp = null) {
+    const messagesContainer = document.getElementById('messagesContainer');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}`;
+    
+    // Add unique message ID
+    const messageId = 'msg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    messageDiv.dataset.messageId = messageId;
+    
+    const avatar = sender === 'user' ? 'U' : '<i class="fas fa-robot"></i>';
+    const currentTime = timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    
+    // Process content for code blocks and markdown
+    const processedContent = processMessageContent(content);
+    
+    messageDiv.innerHTML = `
+        <div class="message-avatar">
+            ${avatar}
+        </div>
+        <div class="message-content">
+            ${processedContent}
+            <div class="message-timestamp">${currentTime}</div>
+            ${sender === 'assistant' ? `
+                <div class="message-status">
+                    <i class="fas fa-check status-icon"></i>
+                    <span>Generated</span>
+                </div>
+            ` : ''}
+        </div>
+        <div class="message-actions">
+            <button class="action-btn" onclick="copyMessage(this)">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+            ${sender === 'assistant' ? `
+                <button class="action-btn" onclick="regenerateResponse()">
+                    <i class="fas fa-redo"></i> Regenerate
+                </button>
+            ` : ''}
+        </div>
+    `;
+    
+    messagesContainer.appendChild(messageDiv);
+    
+    // Add reactions for assistant messages
+    if (sender === 'assistant') {
+        addMessageReactions(messageDiv);
+    }
+    
+    // Scroll to bottom after a short delay to ensure content is rendered
+    setTimeout(() => {
+        scrollToBottom();
+    }, 100);
+}
+
+function processMessageContent(content) {
+    // Convert markdown-style code blocks
+    content = content.replace(/```(\w+)?\n([\s\S]*?)```/g, function(match, language, code) {
+        const lang = language || 'text';
+        return `
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">${lang}</span>
+                    <button class="copy-code-btn" onclick="copyCode(this, \`${code.replace(/`/g, '\\`')}\`)">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <div class="code-content">${code}</div>
+            </div>
+        `;
+    });
+    
+    // Convert inline code
+    content = content.replace(/`([^`]+)`/g, '<span class="inline-code">$1</span>');
+    
+    // Convert bold text (** **)
+    content = content.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    
+    // Convert bullet points
+    content = content.replace(/^\s*[•\-]\s+(.+)$/gm, '<li>$1</li>');
+    content = content.replace(/(<li>.+<\/li>\s*)+/g, '<ul>$&</ul>');
+    
+    // Convert numbered lists
+    content = content.replace(/^\s*\d+\.\s+(.+)$/gm, '<li>$1</li>');
+    content = content.replace(/(<li>.+<\/li>\s*)+/g, function(match) {
+        // Only convert to <ol> if it's not already wrapped in <ul>
+        if (!match.startsWith('<ul>')) {
+            return '<ol>' + match + '</ol>';
+        }
+        return match;
+    });
+    
+    // Convert simple markdown tables
+    // This handles tables with | column1 | column2 | format
+    if (content.includes('|')) {
+        const lines = content.split('\n');
+        let tableStartIndex = -1;
+        let tableEndIndex = -1;
+        
+        // Find table boundaries
+        for (let i = 0; i < lines.length; i++) {
+            if (lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+                if (tableStartIndex === -1) tableStartIndex = i;
+                tableEndIndex = i;
+            } else if (tableStartIndex !== -1 && tableEndIndex !== -1 && !lines[i].trim().startsWith('|')) {
+                break;
+            }
+        }
+        
+        // Process table if found
+        if (tableStartIndex !== -1 && tableEndIndex !== -1) {
+            let tableHTML = '<table class="markdown-table">';
+            
+            for (let i = tableStartIndex; i <= tableEndIndex; i++) {
+                // Skip separator row (e.g., |---|---|)
+                if (lines[i].replace(/\|/g, '').trim().replace(/[-:]/g, '') === '') continue;
+                
+                const cells = lines[i].split('|').filter(cell => cell.trim() !== '');
+                
+                if (i === tableStartIndex) {
+                    // Header row
+                    tableHTML += '<thead><tr>';
+                    cells.forEach(cell => {
+                        tableHTML += `<th>${cell.trim()}</th>`;
+                    });
+                    tableHTML += '</tr></thead><tbody>';
+                } else {
+                    // Data rows
+                    tableHTML += '<tr>';
+                    cells.forEach(cell => {
+                        tableHTML += `<td>${cell.trim()}</td>`;
+                    });
+                    tableHTML += '</tr>';
+                }
+            }
+            
+            tableHTML += '</tbody></table>';
+            
+            // Replace the table in the content
+            const tableContent = lines.slice(tableStartIndex, tableEndIndex + 1).join('\n');
+            content = content.replace(tableContent, tableHTML);
+        }
+    }
+    
+    // Convert line breaks (after all other processing)
+    content = content.replace(/\n/g, '<br>');
+    
+    return content;
+}
+
+function generateNLPEnhancedResponse(message, nlpAnalysis, regenerate = false) {
+    const { intent, entities, sentiment, context } = nlpAnalysis;
+    const questionType = nlp.detectQuestionType(message);
+    
+    console.log('Generating response for:', { message, intent, entities, questionType }); // Debug log
+    
+    // Check for custom responses first
+    const customResponse = aiTrainer.getCustomResponse(message);
+    if (customResponse) {
+        console.log('Using custom response');
+        return customResponse;
+    }
+    
+    // Check for knowledge base entries
+    for (const entityType in entities) {
+        for (const entity of entities[entityType]) {
+            const knowledge = aiTrainer.getKnowledge(entity);
+            if (knowledge) {
+                console.log('Using knowledge base response for:', entity);
+                return formatKnowledgeResponse(knowledge, questionType);
+            }
+        }
+    }
+    
+    // Check for response templates
+    const templateResponse = getTemplateResponse(message, questionType, entities);
+    if (templateResponse) {
+        console.log('Using template response');
+        return templateResponse;
+    }
+    
+    // Generate subject-specific responses
+    if (entities.subjects && entities.subjects.length > 0) {
+        const subjectResponse = generateSubjectSpecificResponse(entities.subjects[0], questionType, message);
+        if (subjectResponse) {
+            console.log('Using subject-specific response for:', entities.subjects[0]);
+            return subjectResponse;
+        }
+    }
+    
+    // Generate context-aware response based on NLP analysis
+    let response = '';
+    
+    if (intent === 'greeting') {
+        response = `Hello! 👋 I'm your CSIT AI Assistant. I'm here to help you with your computer science studies. How can I assist you today?`;
+    } else if (intent === 'farewell') {
+        response = `Goodbye! 👋 Feel free to come back anytime if you have more questions about CSIT subjects. Good luck with your studies!`;
+    } else if (intent === 'help_request') {
+        response = `I can help you with various CSIT topics! Here are some areas I can assist with:
+
+**📚 Theory Subjects:**
+- Object-Oriented Programming (OOP)
+- Data Structures and Algorithms
+- Database Management Systems
+- Computer Networks
+- Operating Systems
+
+**💻 Practical Skills:**
+- Programming in Java, C++, Python
+- Code debugging and problem-solving
+- Project development guidance
+
+**📖 Study Strategies:**
+- Exam preparation techniques
+- Time management tips
+- Learning methods
+
+What specific topic would you like help with?`;
+    } else if (questionType === 'code') {
+        response = `Here's a solution for your coding question:
+
+\`\`\`python
+# Example code
+print("Hello, World!")
+\`\`\`
+
+This demonstrates the basic concept you're asking about. Would you like me to explain this code in more detail?`;
+    } else if (questionType === 'theory') {
+        response = `Let me explain this concept clearly:
+
+**Key Points:**
+- Point 1: Fundamental understanding
+- Point 2: Practical applications
+- Point 3: Real-world examples
+
+This should help you understand the theory better. Is there a specific aspect you'd like me to elaborate on?`;
+    } else if (questionType === 'practical') {
+        response = `For practical implementation:
+
+1. **Step 1**: Start with basics
+2. **Step 2**: Build gradually
+3. **Step 3**: Test thoroughly
+
+This approach will help you succeed in your practical work. Would you like me to provide more specific guidance?`;
+    } else {
+        response = `I understand you're asking about "${message}". Let me provide a clear and helpful response:
+
+This is a comprehensive answer tailored for CSIT students in Nepal. The explanation is designed to be easy to understand and practical for your studies.
+
+**What I can help you with:**
+- Programming concepts and code examples
+- Theory explanations with real-world analogies
+- Study strategies and exam preparation
+- Project guidance and best practices
+
+Is there a specific aspect of this topic you'd like me to focus on?`;
+    }
+    
+    // Add sentiment-aware response
+    if (sentiment === 'positive') {
+        response += '\n\nGreat question! I\'m glad you\'re enthusiastic about learning this topic.';
+    } else if (sentiment === 'negative') {
+        response += '\n\nI understand this might be challenging, but don\'t worry - we\'ll break it down step by step.';
+    }
+    
+    console.log('Generated response:', response); // Debug log
+    return response;
+}
+
+function generateSubjectSpecificResponse(subject, questionType, message) {
+    switch (subject.toLowerCase()) {
+        case 'data structures':
+            return generateDataStructuresResponse(questionType, message);
+        case 'oop':
+            return generateOOPResponse(questionType, message);
+        case 'algorithms':
+            return generateAlgorithmsResponse(questionType, message);
+        case 'database':
+            return generateDatabaseResponse(questionType, message);
+        case 'networks':
+            return generateNetworksResponse(questionType, message);
+        default:
+            return null;
+    }
+}
+
+function formatKnowledgeResponse(knowledge, questionType) {
+    let response = knowledge.content;
+    
+    if (knowledge.examples && knowledge.examples.length > 0) {
+        response += '\n\n**Examples:**\n';
+        knowledge.examples.forEach((example, index) => {
+            response += `${index + 1}. ${example}\n`;
+        });
+    }
+    
+    return response;
+}
+
+function getTemplateResponse(message, questionType, entities) {
+    // Check for subject-specific templates
+    for (const subject of entities.subjects || []) {
+        const template = aiTrainer.getResponseTemplate(`${subject}_${questionType}`);
+        if (template) {
+            return template;
+        }
+    }
+    
+    // Check for general templates
+    const generalTemplate = aiTrainer.getResponseTemplate(questionType);
+    if (generalTemplate) {
+        return generalTemplate;
+    }
+    
+    return null;
+}
+
+function generateContentResponse(message, entities, questionType, context) {
+    const lowerMessage = message.toLowerCase();
+    
+    if (entities.subjects.includes('oop') || lowerMessage.includes('object-oriented')) {
+        return generateOOPResponse(questionType, context);
+    }
+    else if (entities.subjects.includes('data structures') || lowerMessage.includes('data structure')) {
+        return generateDataStructuresResponse(questionType, context);
+    }
+    else if (entities.subjects.includes('algorithms') || lowerMessage.includes('algorithm')) {
+        return generateAlgorithmsResponse(questionType, context);
+    }
+    else if (entities.subjects.includes('database') || lowerMessage.includes('dbms')) {
+        return generateDatabaseResponse(questionType, context);
+    }
+    else if (entities.subjects.includes('networks') || lowerMessage.includes('network')) {
+        return generateNetworksResponse(questionType, context);
+    }
+    else if (lowerMessage.includes('study') || lowerMessage.includes('learn') || lowerMessage.includes('prepare')) {
+        return generateStudyResponse(questionType, context);
+    }
+    else if (entities.programming_languages.length > 0) {
+        return generateProgrammingLanguageResponse(entities.programming_languages[0], questionType, context);
+    }
+    else {
+        return generateGeneralResponse(message, entities, questionType, context);
+    }
+}
+
+function generateOOPResponse(questionType, message) {
+    if (questionType === 'definition') {
+        return `**Object-Oriented Programming (OOP)** is a programming paradigm that organizes code into objects that contain both data and code. Think of it like organizing your code into real-world objects.
+
+**Simple Definition:**
+OOP is a way of writing programs where you create "objects" that have properties (data) and behaviors (functions), just like real-world objects.
+
+**Real-world analogy:**
+A car is an object with:
+- Properties: color, brand, model, year
+- Behaviors: start(), stop(), accelerate(), brake()`;
+    }
+    
+    if (questionType === 'explanation') {
+        return `Let me explain OOP in a way that's easy to understand:
+
+**The Four Pillars of OOP:**
+
+**1. Encapsulation:** Bundling data and methods together. Like a capsule that keeps medicine safe inside.
+
+**2. Inheritance:** Creating new classes based on existing ones. Like how a "Sports Car" inherits from "Car".
+
+**3. Polymorphism:** Same method name, different implementations. Like how different animals make different sounds.
+
+**4. Abstraction:** Hiding complex details and showing only what's necessary.
+
+**Simple Code Example:**
+\`\`\`java
+class Student {
+    private String name;  // Encapsulation
+    private int roll;
+    
+    public void study() {  // Method
+        System.out.println(name + " is studying");
+    }
+}
+\`\`\``;
+    }
+    
+    return `Object-Oriented Programming (OOP) is a fundamental concept in computer science. It helps you write better, more organized code.
+
+**Key Benefits:**
+- Code reusability
+- Better organization
+- Easier maintenance
+- Real-world modeling
+
+Would you like me to explain any specific OOP concept in detail?`;
+}
+
+function generateAlgorithmsResponse(questionType, message) {
+    if (questionType === 'definition') {
+        return `**Algorithms** are step-by-step procedures or instructions for solving problems. Think of them as recipes that tell you exactly how to solve a specific problem.
+
+**Simple Definition:**
+An algorithm is a well-defined sequence of steps that takes some input and produces the desired output.
+
+**Real-world analogy:**
+- Cooking recipe: Step-by-step instructions to make a dish
+- Driving directions: Turn-by-turn instructions to reach a destination`;
+    }
+    
+    if (questionType === 'explanation') {
+        return `Let me explain Algorithms in a way that's easy to understand:
+
+**What are Algorithms?**
+Algorithms are like problem-solving strategies. They're systematic approaches to solving problems efficiently.
+
+**Common Types of Algorithms:**
+
+**1. Sorting Algorithms:**
+- **Bubble Sort**: Compare adjacent elements and swap if needed
+- **Quick Sort**: Divide and conquer approach
+- **Merge Sort**: Divide, sort, and merge
+
+**2. Searching Algorithms:**
+- **Linear Search**: Check each element one by one
+- **Binary Search**: Divide and search (for sorted data)
+
+**3. Graph Algorithms:**
+- **Breadth-First Search (BFS)**: Level by level exploration
+- **Depth-First Search (DFS)**: Go deep into one path first
+
+**Why Study Algorithms?**
+- They make programs faster and more efficient
+- They're essential for job interviews
+- They improve problem-solving skills
+- They help you write better code`;
+    }
+    
+    return `Algorithms are the heart of computer science. They help you solve problems efficiently and write better programs.
+
+**Key Concepts:**
+- **Efficiency**: How fast an algorithm runs
+- **Complexity**: Time and space requirements
+- **Optimization**: Making algorithms faster
+- **Analysis**: Understanding algorithm performance
+
+Would you like me to explain any specific algorithm in detail?`;
+}
+
+function generateDatabaseResponse(questionType, message) {
+    if (questionType === 'definition') {
+        return `**Database Management System (DBMS)** is software that manages databases. It's like a digital filing cabinet that helps you store, organize, and retrieve information efficiently.
+
+**Simple Definition:**
+A database is an organized collection of data, and DBMS is the software that manages it.
+
+**Real-world analogy:**
+- Database: Like a library with books organized by categories
+- DBMS: Like the librarian who helps you find and manage books`;
+    }
+    
+    if (questionType === 'explanation') {
+        return `Let me explain Database Management Systems:
+
+**What is a Database?**
+A database is a structured collection of data that can be easily accessed, managed, and updated.
+
+**Types of Databases:**
+
+**1. Relational Databases (SQL):**
+- **MySQL, PostgreSQL, Oracle**
+- Data organized in tables with relationships
+- Uses SQL for queries
+
+**2. NoSQL Databases:**
+- **MongoDB, Cassandra, Redis**
+- Flexible data structures
+- Good for big data and real-time applications
+
+**Key Concepts:**
+- **Tables**: Organized data in rows and columns
+- **Relationships**: Connections between tables
+- **Queries**: Commands to retrieve or modify data
+- **Indexing**: Fast data retrieval
+- **ACID Properties**: Atomicity, Consistency, Isolation, Durability`;
+    }
+    
+    return `Database Management Systems are essential for storing and managing data in applications.
+
+**Why Important:**
+- Data persistence and security
+- Efficient data retrieval
+- Multi-user support
+- Data integrity and consistency
+
+Would you like me to explain any specific database concept in detail?`;
+}
+
+function generateNetworksResponse(questionType, message) {
+    if (questionType === 'definition') {
+        return `**Computer Networks** are systems that connect multiple computers and devices to share resources and communicate. Think of them as digital highways that allow information to travel between devices.
+
+**Simple Definition:**
+A computer network is a collection of interconnected devices that can communicate and share resources.
+
+**Real-world analogy:**
+- Network: Like a road system connecting cities
+- Data packets: Like vehicles carrying goods
+- Routers: Like traffic signals directing traffic`;
+    }
+    
+    if (questionType === 'explanation') {
+        return `Let me explain Computer Networks:
+
+**What are Computer Networks?**
+Networks allow computers to communicate and share resources like files, printers, and internet connections.
+
+**Network Types:**
+
+**1. Local Area Network (LAN):**
+- Small area (home, office, school)
+- Fast data transfer
+- Ethernet or Wi-Fi
+
+**2. Wide Area Network (WAN):**
+- Large geographical area
+- Internet is the largest WAN
+- Slower than LAN
+
+**3. Metropolitan Area Network (MAN):**
+- City-wide networks
+- Medium size and speed
+
+**OSI Model (7 Layers):**
+1. **Physical**: Cables, signals
+2. **Data Link**: Error detection, MAC addresses
+3. **Network**: IP addresses, routing
+4. **Transport**: TCP/UDP, reliable delivery
+5. **Session**: Connection management
+6. **Presentation**: Data formatting
+7. **Application**: User interfaces, protocols
+
+**Common Protocols:**
+- **HTTP/HTTPS**: Web browsing
+- **FTP**: File transfer
+- **SMTP**: Email sending
+- **TCP/IP**: Internet communication`;
+    }
+    
+    return `Computer Networks are fundamental to modern computing and the internet.
+
+**Key Concepts:**
+- **Protocols**: Rules for communication
+- **IP Addresses**: Unique device identifiers
+- **Routing**: Finding paths between devices
+- **Security**: Protecting network communications
+
+Would you like me to explain any specific networking concept in detail?`;
+}
+
+function generateStudyResponse(questionType, context) {
+    return `Here are proven study strategies specifically for CSIT students:
+
+**Effective Study Techniques:**
+
+**1. Active Learning:** Don't just read - code, draw diagrams, explain concepts to others.
+
+**2. Spaced Repetition:** Review topics at increasing intervals.
+
+**3. Pomodoro Technique:** Study for 25 minutes, then take a 5-minute break.
+
+**4. Visual Learning:** Draw flowcharts, mind maps, and diagrams.
+
+**5. Group Study:** Form study groups with classmates.
+
+**Daily Study Schedule:**
+\`\`\`
+9:00-10:30 AM: Theory (Data Structures)
+10:30-11:00 AM: Break
+11:00-12:30 PM: Practical (Coding)
+12:30-2:00 PM: Lunch & Rest
+2:00-3:30 PM: Problem Solving
+3:30-4:00 PM: Break
+4:00-5:30 PM: Review & Notes
+\`\`\`
+
+**Subject-Specific Tips:**
+- Programming: Code daily, even if just 30 minutes
+- Theory: Understand concepts, don't just memorize
+- Math: Practice problems regularly
+- Projects: Build real-world applications
+
+Would you like specific tips for any particular subject?`;
+}
+
+function generateProgrammingLanguageResponse(language, questionType, context) {
+    const languageInfo = {
+        'java': {
+            name: 'Java',
+            features: ['Object-oriented', 'Platform independent', 'Strongly typed', 'Secure'],
+            use: 'Web applications, Android development, enterprise software'
+        },
+        'c++': {
+            name: 'C++',
+            features: ['High performance', 'Memory control', 'Object-oriented', 'System programming'],
+            use: 'System programming, game development, embedded systems'
+        },
+        'python': {
+            name: 'Python',
+            features: ['Easy to read', 'Great for beginners', 'Extensive libraries', 'Versatile'],
+            use: 'AI, data science, web development, automation'
+        }
+    };
+    
+    const info = languageInfo[language] || languageInfo['java'];
+    
+    return `Let me tell you about ${info.name}:
+
+**${info.name} Features:**
+${info.features.map(f => `- ${f}`).join('\n')}
+
+**Best for:** ${info.use}
+
+**Simple ${info.name} Example:**
+\`\`\`${language === 'java' ? 'java' : language === 'c++' ? 'cpp' : 'python'}
+${language === 'java' ? `public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}` : language === 'c++' ? `#include <iostream>
+int main() {
+    std::cout << "Hello, World!" << std::endl;
+    return 0;
+}` : `print("Hello, World!")`}
+\`\`\`
+
+**Why learn ${info.name}?**
+- ${language === 'java' ? 'Widely used in industry' : language === 'c++' ? 'High performance and control' : 'Easy to learn and versatile'}
+
+Would you like to learn more about ${info.name} programming?`;
+}
+
+function generateGeneralResponse(message, entities, questionType, context) {
+    return `I understand you're asking about "${message}". As your CSIT study assistant with advanced NLP capabilities, I'm here to help you with computer science and information technology topics.
+
+I can help you with:
+
+**Programming & Development:**
+- Programming languages (C, C++, Java, Python)
+- Data structures and algorithms
+- Object-oriented programming
+- Web development concepts
+
+**Computer Science Theory:**
+- Database management systems
+- Computer networks
+- Operating systems
+- Software engineering
+
+**Academic Support:**
+- Study strategies and tips
+- Exam preparation
+- Project guidance
+- Concept clarification
+
+**Practical Skills:**
+- Code debugging and optimization
+- Problem-solving techniques
+- Best practices in programming
+- Real-world applications
+
+Could you please rephrase your question or ask about a specific CSIT topic? For example:
+- "What is object-oriented programming?"
+- "How do I learn data structures?"
+- "Explain database normalization"
+- "Help me understand algorithms"
+
+I'm here to make complex concepts simple and easy to understand!`;
+}
+
+function askQuestion(question) {
+    document.getElementById('messageInput').value = question;
+    sendMessage(question);
+}
+
+function startNewChat() {
+    // Clear current conversation
+    conversationHistory = [];
+    conversationStorage.currentConversationId = null;
+    
+    // Clear messages container
+    const messagesContainer = document.getElementById('messagesContainer');
+    if (messagesContainer) {
+        messagesContainer.innerHTML = '';
+    }
+    
+    // Show welcome screen
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    if (welcomeScreen) {
+        welcomeScreen.style.display = 'block';
+    }
+    
+    // Clear input
+    const input = document.getElementById('messageInput');
+    if (input) {
+        input.value = '';
+        input.style.height = 'auto';
+    }
+    
+    // Update chat title
+    const chatTitle = document.querySelector('.chat-title');
+    if (chatTitle) {
+        chatTitle.textContent = 'CSIT AI Assistant';
+    }
+    
+    // Update sidebar to show no active conversation
+    updateChatHistory();
+    
+    console.log('Started new chat');
+}
+
+function clearChat() {
+    if (confirm('Are you sure you want to clear this chat?')) {
+        startNewChat();
+    }
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('open');
+}
+
+// Update chat history in sidebar
+function updateChatHistory() {
+    const chatHistory = document.getElementById('chatHistory');
+    const conversations = conversationStorage.getAllConversations();
+    
+    // Clear existing history
+    chatHistory.innerHTML = '';
+    
+    // Sort conversations by last updated (newest first)
+    const sortedConversations = Object.values(conversations).sort((a, b) => 
+        new Date(b.lastUpdated) - new Date(a.lastUpdated)
+    );
+    
+    // Add conversation items
+    sortedConversations.forEach(conversation => {
+        const chatItem = document.createElement('div');
+        chatItem.className = 'chat-item';
+        if (conversation.id === conversationStorage.currentConversationId) {
+            chatItem.classList.add('active');
+        }
+        
+        chatItem.innerHTML = `
+            <i class="fas fa-comment"></i>
+            <span>${conversation.title}</span>
+            <button class="delete-chat-btn" onclick="deleteConversation('${conversation.id}', event)">
+                <i class="fas fa-trash"></i>
+            </button>
+        `;
+        
+        chatItem.onclick = (e) => {
+            if (!e.target.closest('.delete-chat-btn')) {
+                loadConversation(conversation.id);
+            }
+        };
+        
+        chatHistory.appendChild(chatItem);
+    });
+}
+
+// Load specific conversation
+function loadConversation(conversationId) {
+    const conversation = conversationStorage.getConversation(conversationId);
+    if (!conversation) return;
+    
+    // Set current conversation
+    conversationStorage.currentConversationId = conversationId;
+    conversationHistory = conversation.messages;
+    
+    // Update chat title
+    const chatTitle = document.querySelector('.chat-title');
+    if (chatTitle) {
+        chatTitle.textContent = conversation.title;
+    }
+    
+    // Display messages
+    const messagesContainer = document.getElementById('messagesContainer');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    
+    // Hide welcome screen
+    if (welcomeScreen) {
+        welcomeScreen.style.display = 'none';
+    }
+    
+    // Clear and add messages
+    messagesContainer.innerHTML = '';
+    conversation.messages.forEach(msg => {
+        addMessage(msg.content, msg.role);
+    });
+    
+    // Update active state in sidebar
+    updateChatHistory();
+    
+    // Scroll to bottom
+    scrollToBottom();
+    
+    console.log('Loaded conversation:', conversation.title);
+}
+
+// Delete conversation
+function deleteConversation(conversationId, event) {
+    event.stopPropagation();
+    
+    if (confirm('Are you sure you want to delete this conversation?')) {
+        conversationStorage.deleteConversation(conversationId);
+        
+        // If this was the current conversation, start a new one
+        if (conversationId === conversationStorage.currentConversationId) {
+            startNewChat();
+        }
+        
+        updateChatHistory();
+    }
+}
+
+// Add chat history functionality
+function addToChatHistory(title) {
+    const chatHistory = document.getElementById('chatHistory');
+    const chatItem = document.createElement('div');
+    chatItem.className = 'chat-item';
+    chatItem.innerHTML = `
+        <i class="fas fa-comment"></i>
+        <span>${title}</span>
+    `;
+    chatItem.onclick = () => loadChat(title);
+    chatHistory.appendChild(chatItem);
+}
+
+function loadChat(title) {
+    // Implementation for loading specific chat
+    console.log('Loading chat:', title);
+}
+
+function copyMessage(button) {
+    const messageContent = button.closest('.message').querySelector('.message-content');
+    const textToCopy = messageContent.textContent || messageContent.innerText;
+    
+    navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check"></i> Copied';
+        button.style.background = '#19c37d';
+        
+        setTimeout(() => {
+            button.innerHTML = originalText;
+            button.style.background = '';
+        }, 2000);
+    });
+}
+
+function copyCode(button, code) {
+    navigator.clipboard.writeText(code).then(() => {
+        button.innerHTML = '<i class="fas fa-check"></i> Copied';
+        button.classList.add('copied');
+        
+        setTimeout(() => {
+            button.innerHTML = '<i class="fas fa-copy"></i> Copy';
+            button.classList.remove('copied');
+        }, 2000);
+    });
+}
+
+function regenerateResponse() {
+    const lastUserMessage = getLastUserMessage();
+    if (lastUserMessage) {
+        // Remove the last assistant message
+        const messages = document.querySelectorAll('.message.assistant');
+        if (messages.length > 0) {
+            messages[messages.length - 1].remove();
+        }
+        
+        // Regenerate response
+        sendMessage(lastUserMessage, true);
+    }
+}
+
+function getLastUserMessage() {
+    const userMessages = document.querySelectorAll('.message.user .message-content');
+    if (userMessages.length > 0) {
+        return userMessages[userMessages.length - 1].textContent || userMessages[userMessages.length - 1].innerText;
+    }
+    return null;
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // Ctrl/Cmd + Enter to send message
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        const input = document.getElementById('messageInput');
+        const message = input.value.trim();
+        if (message && !isTyping) {
+            sendMessage(message);
+            input.value = '';
+            input.style.height = 'auto';
+        }
+    }
+    
+    // Ctrl/Cmd + K to focus input
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        document.getElementById('messageInput').focus();
+    }
+    
+    // Escape to clear input
+    if (e.key === 'Escape') {
+        const input = document.getElementById('messageInput');
+        if (input === document.activeElement) {
+            input.value = '';
+            input.style.height = 'auto';
+            input.blur();
+        }
+    }
+    
+    // Show shortcuts hint
+    if (e.ctrlKey || e.metaKey) {
+        showShortcutsHint();
+    }
+});
+
+function showShortcutsHint() {
+    const hint = document.getElementById('shortcutsHint');
+    if (hint) {
+        hint.classList.add('show');
+        setTimeout(() => {
+            hint.classList.remove('show');
+        }, 2000);
+    }
+}
+
+function stopGeneration() {
+    isTyping = false;
+    const typingIndicator = document.getElementById('typingIndicator');
+    if (typingIndicator) {
+        typingIndicator.style.display = 'none';
+    }
+    
+    // Add a "Generation stopped" message
+    addMessage('Generation stopped by user.', 'assistant');
+}
+
+// Enhanced typing indicator styling
+function showTypingIndicator() {
+    const typingIndicator = document.getElementById('typingIndicator');
+    const stopBtn = document.getElementById('stopBtn');
+    
+    if (typingIndicator) {
+        typingIndicator.style.display = 'flex';
+    }
+    
+    if (stopBtn) {
+        stopBtn.style.display = 'flex';
+    }
+    
+    scrollToBottom();
+}
+
+function hideTypingIndicator() {
+    const typingIndicator = document.getElementById('typingIndicator');
+    const stopBtn = document.getElementById('stopBtn');
+    
+    if (typingIndicator) {
+        typingIndicator.style.display = 'none';
+    }
+    
+    if (stopBtn) {
+        stopBtn.style.display = 'none';
+    }
+}
+
+function searchConversations(query) {
+    const chatHistory = document.getElementById('chatHistory');
+    const items = chatHistory.querySelectorAll('.chat-item');
+    
+    items.forEach(item => {
+        const title = item.querySelector('.chat-title').textContent.toLowerCase();
+        const matches = title.includes(query.toLowerCase());
+        item.style.display = matches || !query ? 'flex' : 'none';
+    });
+}
+
+function exportConversations() {
+    const conversations = JSON.parse(localStorage.getItem('aiConversations') || '{}');
+    const dataStr = JSON.stringify(conversations, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = `ai-conversations-${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+}
+
+function addMessageReactions(messageDiv) {
+    const reactionsDiv = document.createElement('div');
+    reactionsDiv.className = 'message-reactions';
+    reactionsDiv.innerHTML = `
+        <button class="reaction-btn" onclick="toggleReaction(this, '👍')">
+            <i class="fas fa-thumbs-up"></i>
+        </button>
+        <button class="reaction-btn" onclick="toggleReaction(this, '👎')">
+            <i class="fas fa-thumbs-down"></i>
+        </button>
+    `;
+    
+    messageDiv.appendChild(reactionsDiv);
+}
+
+function toggleReaction(button, reaction) {
+    const messageDiv = button.closest('.message');
+    const allReactionBtns = messageDiv.querySelectorAll('.reaction-btn');
+    
+    // Remove active state from all buttons in this message
+    allReactionBtns.forEach(btn => {
+        btn.classList.remove('active', 'thumbs-down');
+    });
+    
+    // Add active state to clicked button
+    button.classList.add('active');
+    if (reaction === '👎') {
+        button.classList.add('thumbs-down');
+    }
+    
+    // Store reaction in localStorage
+    const messageId = messageDiv.dataset.messageId;
+    const reactions = JSON.parse(localStorage.getItem('messageReactions') || '{}');
+    
+    // Clear previous reactions for this message
+    reactions[messageId] = [reaction];
+    
+    localStorage.setItem('messageReactions', JSON.stringify(reactions));
+    
+    // Provide feedback to user
+    const feedbackText = reaction === '👍' ? 'Response helpful' : 'Response not helpful';
+    console.log(`Feedback recorded: ${feedbackText}`);
+}
+
+function highlightMessage(messageId) {
+    // Remove previous highlights
+    document.querySelectorAll('.message.highlighted').forEach(msg => {
+        msg.classList.remove('highlighted');
+    });
+    
+    // Highlight target message
+    const targetMessage = document.querySelector(`[data-message-id="${messageId}"]`);
+    if (targetMessage) {
+        targetMessage.classList.add('highlighted');
+        targetMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+}
+
+// Provide feedback to train AI
+function trainAIWithFeedback(message, response, rating, feedback = '') {
+    aiTrainer.trainWithFeedback(message, response, rating, feedback);
+    console.log(`AI trained with feedback: ${rating}/5 stars`);
+    return `Thank you for the feedback! This helps the AI improve its responses.`;
+}
+
+// Export AI training data
+function exportAITrainingData() {
+    const data = aiTrainer.exportTrainingData();
+    const dataStr = JSON.stringify(data, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = `ai-training-data-${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+    
+    return 'AI training data exported successfully!';
+}
+
+// Import AI training data
+function importAITrainingData(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            aiTrainer.importTrainingData(data);
+            console.log('AI training data imported successfully!');
+            return 'AI training data imported successfully!';
+        } catch (error) {
+            console.error('Error importing training data:', error);
+            return 'Error importing training data. Please check the file format.';
+        }
+    };
+    reader.readAsText(file);
+}
+
+// Get AI training statistics
+function getAITrainingStats() {
+    const stats = {
+        customResponses: Object.keys(aiTrainer.customResponses).length,
+        knowledgeEntries: Object.keys(aiTrainer.knowledgeBase).length,
+        responseTemplates: Object.keys(aiTrainer.responseTemplates).length,
+        feedbackEntries: aiTrainer.trainingData.feedback ? aiTrainer.trainingData.feedback.length : 0
+    };
+    
+    return `AI Training Statistics:
+- Custom Responses: ${stats.customResponses}
+- Knowledge Entries: ${stats.knowledgeEntries}
+- Response Templates: ${stats.responseTemplates}
+- Feedback Entries: ${stats.feedbackEntries}`;
+}
+
+// Test function to verify AI is working
+function testAI() {
+    console.log('Testing AI functionality...');
+    
+    // Test NLP
+    const testMessage = 'Hello, can you help me with OOP?';
+    const nlpResult = nlp.analyze(testMessage);
+    console.log('NLP Test Result:', nlpResult);
+    
+    // Test response generation
+    const testResponse = generateNLPEnhancedResponse(testMessage, nlpResult);
+    console.log('Test Response:', testResponse);
+    
+    // Test training system
+    trainAIWithCustomResponse('test', 'This is a test response from the AI training system!');
+    const customResponse = aiTrainer.getCustomResponse('test');
+    console.log('Training Test Result:', customResponse);
+    
+    return 'AI test completed! Check console for results.';
+}
+
+// Load some example training data on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // ... existing code ...
+    
+    // Load example training data
+    setupExampleTraining();
+    console.log('AI Assistant loaded with example training data!');
+});
+
+function generateDataStructuresResponse(questionType, message) {
+    if (questionType === 'definition') {
+        return `**Data Structures** are specialized formats for organizing, processing, retrieving, and storing data. Think of them as different ways to arrange and manage information in a computer's memory.
+
+**Simple Definition:**
+Data structures are like different types of containers that help you store and organize data efficiently, just like how you might use different types of boxes to organize your belongings.
+
+**Why are they important?**
+- They help solve problems efficiently
+- They make programs run faster
+- They save memory space
+- They make code easier to understand and maintain`;
+    }
+    
+    if (questionType === 'explanation') {
+        return `Let me explain Data Structures in a way that's easy to understand:
+
+**What are Data Structures?**
+Data structures are different ways to organize and store data in a computer. Think of them like different types of storage systems.
+
+**Main Types of Data Structures:**
+
+**1. Linear Data Structures:**
+- **Arrays**: Like a row of boxes, each with a number
+- **Linked Lists**: Like a chain where each link points to the next
+- **Stacks**: Like a stack of plates - last in, first out (LIFO)
+- **Queues**: Like a line of people - first in, first out (FIFO)
+
+**2. Non-Linear Data Structures:**
+- **Trees**: Like a family tree with branches
+- **Graphs**: Like a map with cities connected by roads
+- **Hash Tables**: Like a dictionary with words and meanings
+
+**Real-world Examples:**
+- **Array**: A list of student names
+- **Stack**: Undo/Redo in a text editor
+- **Queue**: People waiting in line
+- **Tree**: File system on your computer
+
+**Why Study Data Structures?**
+- They help you write better programs
+- They're essential for job interviews
+- They make you a better problem solver
+- They're the foundation of algorithms`;
+    }
+    
+    if (questionType === 'example') {
+        return `Here are practical examples of Data Structures:
+
+**1. Array Example:**
+\`\`\`java
+// Array to store student marks
+int[] marks = {85, 92, 78, 96, 88};
+System.out.println("First student's mark: " + marks[0]);
+\`\`\`
+
+**2. Stack Example:**
+\`\`\`java
+// Stack for undo functionality
+Stack<String> undoStack = new Stack<>();
+undoStack.push("Type 'Hello'");
+undoStack.push("Type 'World'");
+String lastAction = undoStack.pop(); // Removes "Type 'World'"
+\`\`\`
+
+**3. Queue Example:**
+\`\`\`java
+// Queue for printing jobs
+Queue<String> printQueue = new LinkedList<>();
+printQueue.add("Document1.pdf");
+printQueue.add("Document2.pdf");
+String nextJob = printQueue.poll(); // Gets "Document1.pdf"
+\`\`\`
+
+**4. Linked List Example:**
+\`\`\`java
+// Simple linked list node
+class Node {
+    int data;
+    Node next;
+    
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+\`\`\`
+
+**When to Use Each:**
+- **Array**: When you know the size and need fast access
+- **Stack**: When you need LIFO (Last In, First Out)
+- **Queue**: When you need FIFO (First In, First Out)
+- **Linked List**: When you need dynamic size and frequent insertions/deletions`;
+    }
+    
+    return `**Data Structures** are fundamental concepts in computer science that help you organize and manage data efficiently.
+
+**Key Concepts:**
+- **Organization**: How data is arranged in memory
+- **Access**: How quickly you can find specific data
+- **Modification**: How easily you can add, remove, or change data
+- **Efficiency**: How much time and space operations take
+
+**Common Data Structures:**
+1. **Arrays** - Fixed-size collections
+2. **Linked Lists** - Dynamic collections with pointers
+3. **Stacks** - LIFO (Last In, First Out) collections
+4. **Queues** - FIFO (First In, First Out) collections
+5. **Trees** - Hierarchical data organization
+6. **Graphs** - Network-like data relationships
+7. **Hash Tables** - Key-value pair storage
+
+**Why Important for CSIT Students:**
+- Essential for programming interviews
+- Foundation for algorithm design
+- Improves problem-solving skills
+- Required for advanced programming
+
+Would you like me to explain any specific data structure in detail?`;
+}
+
+// Conversation management utilities (ChatGPT-like)
+
+// Export all conversations
+function exportAllConversations() {
+    const exportData = conversationStorage.exportConversations();
+    const dataStr = JSON.stringify(exportData, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = `csit-ai-conversations-${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+    
+    console.log('Conversations exported successfully');
+    return 'Conversations exported successfully!';
+}
+
+// Import conversations
+function importConversations(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (conversationStorage.importConversations(data)) {
+                updateChatHistory();
+                console.log('Conversations imported successfully');
+                alert('Conversations imported successfully!');
+            } else {
+                alert('Invalid file format. Please select a valid conversation export file.');
+            }
+        } catch (error) {
+            console.error('Error importing conversations:', error);
+            alert('Error importing conversations. Please check the file format.');
+        }
+    };
+    reader.readAsText(file);
+}
+
+// Get conversation statistics
+function getConversationStats() {
+    const stats = conversationStorage.getStats();
+    const statsText = `
+Conversation Statistics:
+- Total Conversations: ${stats.totalConversations}
+- Total Messages: ${stats.totalMessages}
+- Oldest Conversation: ${stats.oldestConversation ? new Date(stats.oldestConversation).toLocaleDateString() : 'N/A'}
+- Newest Conversation: ${stats.newestConversation ? new Date(stats.newestConversation).toLocaleDateString() : 'N/A'}
+    `;
+    
+    console.log(statsText);
+    return statsText;
+}
+
+// Clear all conversations
+function clearAllConversations() {
+    if (confirm('Are you sure you want to delete ALL conversations? This action cannot be undone.')) {
+        conversationStorage.clearAllConversations();
+        startNewChat();
+        console.log('All conversations cleared');
+        alert('All conversations have been cleared.');
+    }
+}
+
+// Rename conversation
+function renameConversation(conversationId) {
+    const conversation = conversationStorage.getConversation(conversationId);
+    if (!conversation) return;
+    
+    const newTitle = prompt('Enter new title for this conversation:', conversation.title);
+    if (newTitle && newTitle.trim() !== '') {
+        const conversations = conversationStorage.getAllConversations();
+        conversations[conversationId].title = newTitle.trim();
+        localStorage.setItem(conversationStorage.storageKey, JSON.stringify(conversations));
+        updateChatHistory();
+        
+        // Update current conversation title if it's the active one
+        if (conversationId === conversationStorage.currentConversationId) {
+            const chatTitle = document.querySelector('.chat-title');
+            if (chatTitle) {
+                chatTitle.textContent = newTitle.trim();
+            }
+        }
+        
+        console.log('Conversation renamed to:', newTitle);
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}CSIT GOD - Your Academic Resource Hub{% endblock %}
+
+{% block extra_css %}
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', 'Roboto', Arial, sans-serif;
+    background: var(--background);
+    min-height: 100vh;
+    color: var(--text-header);
+  }
+  .font-poppins { font-family: 'Poppins', sans-serif; }
+  .sunrise-card {
+    background: var(--card-bg);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 32px 0 rgba(34, 40, 49, 0.12), 0 1.5px 6px 0 rgba(57, 62, 70, 0.10);
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--background);
+  }
+  .sunrise-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 40px 0 rgba(34, 40, 49, 0.18), 0 2px 8px 0 rgba(57, 62, 70, 0.15);
+  }
+  .sunrise-btn {
+    border-radius: 2rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(0, 173, 181, 0.08);
+    margin-right: 1rem;
+    margin-bottom: 0.5rem;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    background: var(--accent);
+    color: var(--background);
+    border: none;
+  }
+  .sunrise-btn:hover {
+    background: var(--text-header);
+    color: var(--background);
+    transform: translateY(-2px);
+  }
+  .sunrise-hero-illustration {
+    max-width: 350px;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+  .sunrise-footer {
+    background: var(--header-footer);
+    color: var(--background);
+    border-radius: 2rem 2rem 0 0;
+    padding: 2.5rem 0 1rem 0;
+    margin-top: 4rem;
+  }
+  .sunrise-footer a { color: var(--accent); text-decoration: underline; }
+  .sunrise-footer a:hover { color: var(--card-bg); }
+  .dark-mode {
+    background: var(--header-footer) !important;
+    color: var(--background) !important;
+  }
+  .dark-mode .sunrise-card { background: var(--card-bg); color: var(--background); }
+  .dark-mode .sunrise-footer { background: var(--card-bg); color: var(--header-footer); }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="container py-5" style="min-height: 60vh;">
+  <div class="row align-items-center">
+    <div class="col-lg-6 mb-5 mb-lg-0">
+      <h1 class="font-poppins fw-bold mb-3" style="color:#1e293b; font-size:2.7rem;">
+        Welcome to <span style="color:#ef4444;">CSIT GOD</span>
+      </h1>
+      <p class="lead mb-4" style="color:#374151;">
+        Your sunrise to success in BSc.CSIT! Access notes, videos, quizzes, and more—organized, friendly, and always free.
+      </p>
+      <a href="#materials" class="sunrise-btn">Explore Materials</a>
+      <a href="{% url 'signup' %}" class="sunrise-btn" style="background:#f59e0b; color:#fff;">Get Started</a>
+    </div>
+    <div class="col-lg-6 text-center">
+      <!-- Friendly sunrise illustration SVG -->
+      <img src="https://raw.githubusercontent.com/feathericons/feather/master/icons/sunrise.svg" alt="Sunrise" class="sunrise-hero-illustration mb-3" style="max-width:220px;">
+      <div>
+        <img src="https://img.icons8.com/color/96/000000/books.png" alt="Books" style="max-width:80px; margin-right:10px;">
+        <img src="https://img.icons8.com/color/96/000000/student-male--v2.png" alt="Student" style="max-width:80px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose CSIT GOD (Cards) -->
+<section class="container py-4">
+  <h2 class="font-poppins fw-bold mb-2 text-center" style="color:#1e293b; font-size:2.3rem;">
+    Why CSIT GOD is Your Study Partner
+  </h2>
+  <p class="text-center mb-5" style="color:#374151; font-size:1.15rem;">
+    Empowering every BSc.CSIT student with the right tools, resources, and support.
+  </p>
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+      <div class="sunrise-card text-center h-100">
+        <div style="font-size:2.5rem;">📚</div>
+        <h4 class="font-poppins mt-3 mb-2" style="color:#1e293b;">All-in-One Resources</h4>
+        <p class="mb-0" style="color:#374151;">
+          Get organized notes, video lectures, flashcards, and past questions for every semester and subject—all in one place.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="sunrise-card text-center h-100">
+        <div style="font-size:2.5rem;">⚡</div>
+        <h4 class="font-poppins mt-3 mb-2" style="color:#1e293b;">Instant Access</h4>
+        <p class="mb-0" style="color:#374151;">
+          Download materials, solutions, and guides instantly. No waiting, no hassle—just click and learn!
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="sunrise-card text-center h-100">
+        <div style="font-size:2.5rem;">🤖</div>
+        <h4 class="font-poppins mt-3 mb-2" style="color:#1e293b;">Smart & Supportive</h4>
+        <p class="mb-0" style="color:#374151;">
+          Use our intelligent search and friendly tools to find what you need, ask questions, and stay motivated throughout your CSIT journey.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

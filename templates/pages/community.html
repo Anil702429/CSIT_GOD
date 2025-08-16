@@ -1,0 +1,373 @@
+{% extends 'base.html' %}
+
+{% block title %}Community - CSIT GOD{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: var(--background) !important;
+    color: var(--text-header);
+  }
+  .community-hero {
+    background: var(--card-bg);
+    padding: 100px 0 60px;
+    color: var(--text-header);
+    text-align: center;
+    border-radius: 0 0 2rem 2rem;
+    font-family: 'Poppins', sans-serif;
+  }
+  .community-hero h1 {
+    color: var(--text-header);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  .community-hero p {
+    color: var(--accent);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+  }
+  .community-card {
+    background: var(--background);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: none;
+    color: var(--text-header);
+  }
+  .community-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(0, 173, 181, 0.18);
+  }
+  .community-icon {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .forum-section {
+    background: var(--card-bg);
+    padding: 60px 0;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    color: var(--background);
+  }
+  .forum-section h2 {
+    color: var(--text-header);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  .forum-topic {
+    background: var(--background);
+    border-radius: 1.2rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10);
+    transition: all 0.3s ease;
+    color: var(--text-header);
+  }
+  .forum-topic:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 5px 20px rgba(0, 173, 181, 0.18);
+  }
+  .topic-stats {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-family: 'Inter', sans-serif;
+  }
+  .study-group {
+    background: var(--background);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10);
+    transition: all 0.3s ease;
+    border: none;
+    color: var(--text-header);
+  }
+  .study-group:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(20, 30, 97, 0.18);
+  }
+  .group-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    font-family: 'Poppins', sans-serif;
+  }
+  .member-count {
+    background: #fde68a;
+    color: #374151;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-outline-primary, .btn-primary {
+    background: var(--accent);
+    color: var(--background);
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline-primary:hover, .btn-primary:hover {
+    background: var(--text-header);
+    color: var(--background);
+    border-color: var(--text-header);
+  }
+  .community-header {
+    color: var(--accent);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 1.2rem;
+    box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--background);
+  }
+  .card-title {
+    color: var(--accent);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  a {
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--text-header);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Community Hero Section -->
+    <section class="community-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Join Our Community</h1>
+            <p class="lead mb-0">Connect with fellow CSIT students and share knowledge</p>
+        </div>
+    </section>
+
+    <!-- Community Features -->
+    <section class="community-content">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold mb-3">Community Features</h2>
+                    <p class="lead text-muted">Discover ways to connect and collaborate with other students</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h5 class="card-title">Discussion Forums</h5>
+                        <p class="card-text text-muted">Join discussions about subjects, share doubts, and help others. Get answers to your questions from peers and experts.</p>
+                        <a href="#forums" class="btn btn-outline-primary">Join Forum</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 class="card-title">Study Groups</h5>
+                        <p class="card-text text-muted">Form study groups with students from your semester. Collaborate on projects and share study materials.</p>
+                        <a href="#groups" class="btn btn-outline-primary">Create Group</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h5 class="card-title">Share Resources</h5>
+                        <p class="card-text text-muted">Share your notes and help build our resource library. Contribute to the community by uploading quality materials.</p>
+                        <a href="#share" class="btn btn-outline-primary">Share Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discussion Forums -->
+    <section id="forums" class="forum-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold mb-3">Discussion Forums</h2>
+                    <p class="lead text-muted">Latest discussions and topics</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="forum-topic">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="mb-0">Help with Data Structures Assignment</h5>
+                            <span class="badge bg-primary">Programming</span>
+                        </div>
+                        <p class="text-muted mb-3">I'm having trouble understanding binary trees. Can someone explain the concept with examples?</p>
+                        <div class="topic-stats">
+                            <span><i class="fas fa-user me-1"></i>by JohnDoe</span>
+                            <span><i class="fas fa-comments me-1"></i>15 replies</span>
+                            <span><i class="fas fa-clock me-1"></i>2 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="forum-topic">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="mb-0">Database Design Best Practices</h5>
+                            <span class="badge bg-success">Database</span>
+                        </div>
+                        <p class="text-muted mb-3">What are the best practices for designing a normalized database schema?</p>
+                        <div class="topic-stats">
+                            <span><i class="fas fa-user me-1"></i>by JaneSmith</span>
+                            <span><i class="fas fa-comments me-1"></i>8 replies</span>
+                            <span><i class="fas fa-clock me-1"></i>1 day ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="forum-topic">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="mb-0">Web Development Project Ideas</h5>
+                            <span class="badge bg-warning">Web Dev</span>
+                        </div>
+                        <p class="text-muted mb-3">Looking for project ideas for my web development course. Any suggestions?</p>
+                        <div class="topic-stats">
+                            <span><i class="fas fa-user me-1"></i>by MikeJohnson</span>
+                            <span><i class="fas fa-comments me-1"></i>12 replies</span>
+                            <span><i class="fas fa-clock me-1"></i>3 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn btn-primary">View All Discussions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Groups -->
+    <section id="groups" class="community-content">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold mb-3">Study Groups</h2>
+                    <p class="lead text-muted">Join or create study groups with fellow students</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="study-group">
+                        <div class="group-avatar">1st</div>
+                        <h5>1st Semester Study Group</h5>
+                        <p class="text-muted">Group for first semester students focusing on programming fundamentals and digital logic.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="member-count">24 members</span>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Join Group</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="study-group">
+                        <div class="group-avatar">2nd</div>
+                        <h5>Data Structures Study Group</h5>
+                        <p class="text-muted">Advanced study group for data structures and algorithms concepts.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="member-count">18 members</span>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Join Group</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="study-group">
+                        <div class="group-avatar">3rd</div>
+                        <h5>Database Study Group</h5>
+                        <p class="text-muted">Group focused on database design, SQL, and database management systems.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="member-count">15 members</span>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Join Group</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-primary">Create New Study Group</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Resources -->
+    <section id="share" class="forum-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold mb-3">Share Your Resources</h2>
+                    <p class="lead text-muted">Contribute to the community by sharing your study materials</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-5">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="resourceTitle" class="form-label">Resource Title</label>
+                                    <input type="text" class="form-control" id="resourceTitle" placeholder="Enter the title of your resource">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="resourceType" class="form-label">Resource Type</label>
+                                    <select class="form-select" id="resourceType">
+                                        <option>Notes</option>
+                                        <option>Practical</option>
+                                        <option>Past Question</option>
+                                        <option>Book</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="semester" class="form-label">Semester</label>
+                                    <select class="form-select" id="semester">
+                                        <option>1st Semester</option>
+                                        <option>2nd Semester</option>
+                                        <option>3rd Semester</option>
+                                        <option>4th Semester</option>
+                                        <option>5th Semester</option>
+                                        <option>6th Semester</option>
+                                        <option>7th Semester</option>
+                                        <option>8th Semester</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="resourceFile" class="form-label">Upload File</label>
+                                    <input type="file" class="form-control" id="resourceFile">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea class="form-control" id="description" rows="4" placeholder="Describe your resource..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Share Resource</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %} 

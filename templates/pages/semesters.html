@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Semesters - CSIT GOD{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: var(--background) !important;
+    color: var(--text-header);
+  }
+  .semester-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-header);
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .semester-card {
+    background: var(--card-bg);
+    border-radius: 1.2rem;
+    box-shadow: 0 2px 12px rgba(34, 40, 49, 0.10);
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s cubic-bezier(.34,1.56,.64,1), background 0.25s;
+    padding: 2.2rem 1.2rem 1.5rem 1.2rem;
+    color: var(--background);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .semester-card:hover {
+    transform: translateY(-10px) scale(1.045) rotate(-1deg);
+    box-shadow: 0 8px 32px rgba(0, 173, 181, 0.18), 0 2px 8px rgba(34, 40, 49, 0.10);
+    background: linear-gradient(120deg, var(--card-bg) 80%, var(--accent) 100%);
+  }
+  .semester-card .card-title {
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .semester-card .btn {
+    background: var(--accent);
+    color: var(--background);
+    border: 2.5px solid var(--accent-hover);
+    font-weight: 700;
+    font-size: 1.15rem;
+    border-radius: 2.5rem;
+    padding: 0.75rem 2.2rem;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+    box-shadow: 0 4px 16px 0 rgba(0, 173, 181, 0.18);
+    letter-spacing: 0.5px;
+    margin-top: 1.2rem;
+    display: inline-block;
+  }
+  .semester-card .btn:hover {
+    background: var(--accent-hover);
+    color: var(--background);
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px 0 rgba(0, 173, 181, 0.28);
+    transform: scale(1.08);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Semesters Hero Section -->
+    <section class="semesters-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Semester-wise Materials</h1>
+            <p class="lead mb-0">Access study materials organized by semester</p>
+        </div>
+    </section>
+
+    <!-- Semesters Overview -->
+    <section class="semester-content">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold mb-3">All Semesters</h2>
+                    <p class="lead">Choose your semester to access relevant study materials</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">1st Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=1 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">2nd Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=2 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">3rd Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=3 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">4th Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=4 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4 mt-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">5th Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=5 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">6th Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=6 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">7th Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=7 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="semester-card">
+                        <h5 class="card-title">8th Semester</h5>
+                        <a href="{% url 'semester_subjects' semester_id=8 %}" class="btn">View Semester</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %} 

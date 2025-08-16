@@ -1,0 +1,1443 @@
+[2025-07-20 12:55:01,159] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 12:55:01,590] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 12:56:59,128] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 12:57:03,855] WARNING django.request: Not Found: /favicon.ico
+[2025-07-20 12:59:29,828] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-20 12:59:30,121] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-20 12:59:30,736] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 12:59:31,195] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:01:29,230] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-20 13:01:29,303] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-20 13:01:30,417] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:01:30,488] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:06:12,755] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:06:17,122] WARNING django.request: Not Found: /favicon.ico
+[2025-07-20 13:07:33,163] WARNING django.request: Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[2025-07-20 13:19:28,919] WARNING django.request: Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[2025-07-20 13:19:34,955] WARNING django.request: Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[2025-07-20 13:20:28,447] INFO core.views: ai_chat_api called
+[2025-07-20 13:20:28,448] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-20 13:20:28,456] INFO core.pdf_processor: find_similar_chunks called with query: I don't understand object-oriented programming, can you help?
+[2025-07-20 13:20:28,476] INFO core.pdf_processor: Matched chunk (score=0.38): n electricity. All it s parts especially memory, processor are 
+electrical devices and most of the c
+[2025-07-20 13:20:28,476] INFO core.pdf_processor: Matched chunk (score=0.38): bill you would sum the prices 
+of all products ordered by that cu stomer by joining on the product-c
+[2025-07-20 13:20:28,477] INFO core.pdf_processor: Matched chunk (score=0.25): s it according to a set of predefined 
+instructions and then gives the results. 
+The main characteri
+[2025-07-20 13:21:31,624] WARNING django.request: Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[2025-07-20 13:21:51,508] WARNING django.request: Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[2025-07-20 13:43:06,594] INFO core.views: ai_chat_api called
+[2025-07-20 13:43:06,595] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-20 13:43:06,604] INFO core.pdf_processor: find_similar_chunks called with query: what is domputer
+[2025-07-20 13:43:06,621] INFO core.pdf_processor: Matched chunk (score=0.67): Chapter1: Introduction To Computers 
+ 
+© Er. Rajan Karmacharya -2008                Page 3 of 6  
+ 
+
+[2025-07-20 13:43:06,621] INFO core.pdf_processor: Matched chunk (score=0.67): ROM will remain even if power is turned off. 
+• is an ideal place to put the computer’s startup inst
+[2025-07-20 13:43:06,622] INFO core.pdf_processor: Matched chunk (score=0.67): yboard. 
+o 82 – Key Apple standard keyboard and 108- key Apple extended keyboard. 
+o It contains alp
+[2025-07-20 13:46:44,263] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-20 13:46:44,527] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-20 13:46:46,257] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:46:46,394] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:49:42,718] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:49:42,718] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:49:47,146] WARNING huggingface_hub.file_download: Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+[2025-07-20 13:50:04,444] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-20 13:50:04,710] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-20 13:50:04,718] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-20 13:50:17,100] INFO core.views: ai_chat_api called
+[2025-07-20 13:50:26,730] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:50:26,731] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:50:33,270] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-20 13:50:33,304] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-20 13:50:33,316] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-20 13:50:33,317] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-20 13:50:33,328] INFO core.pdf_processor: find_similar_chunks called with query: what is computer?
+[2025-07-20 13:50:33,386] ERROR core.pdf_processor: Error in similarity search: 
+[2025-07-20 13:51:02,208] INFO core.views: ai_chat_api called
+[2025-07-20 13:51:02,210] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:51:02,211] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:51:06,597] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-20 13:51:06,606] INFO core.pdf_processor: find_similar_chunks called with query: from which word the computer is derived?
+[2025-07-20 13:51:06,635] ERROR core.pdf_processor: Error in similarity search: 
+[2025-07-20 13:51:40,946] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:51:40,947] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:51:45,986] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-20 13:51:46,012] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-20 13:51:46,019] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-20 13:52:09,755] INFO core.views: ai_chat_api called
+[2025-07-20 13:52:09,758] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:52:09,758] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:52:13,911] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-20 13:52:13,920] INFO core.pdf_processor: find_similar_chunks called with query: what is computer?
+[2025-07-20 13:52:13,945] ERROR core.pdf_processor: Error in similarity search: 
+[2025-07-20 13:52:39,937] INFO core.views: ai_chat_api called
+[2025-07-20 13:52:39,940] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:52:39,941] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:52:44,209] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-20 13:52:44,218] INFO core.pdf_processor: find_similar_chunks called with query: Terms used in Computer system
+[2025-07-20 13:52:44,243] ERROR core.pdf_processor: Error in similarity search: 
+[2025-07-20 13:53:15,316] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:55:21,645] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-20 13:55:22,030] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-20 13:55:22,673] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:55:22,982] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:58:14,044] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-20 13:58:29,601] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:58:29,602] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:58:34,997] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-20 13:58:35,024] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-20 13:58:35,033] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-20 13:58:57,637] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:58:57,638] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:59:02,924] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-20 13:59:02,949] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-20 13:59:02,961] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-20 13:59:31,258] INFO core.views: ai_chat_api called
+[2025-07-20 13:59:41,101] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-20 13:59:41,101] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-20 13:59:46,452] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-20 13:59:46,516] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-20 13:59:46,529] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-20 13:59:46,530] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-20 13:59:46,541] INFO core.pdf_processor: find_similar_chunks called with query: what is computer?
+[2025-07-21 21:13:11,934] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-21 21:13:16,196] WARNING django.request: Not Found: /favicon.ico
+[2025-07-21 21:16:08,107] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-21 21:16:09,108] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-21 21:16:15,065] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\urls.py changed, reloading.
+[2025-07-21 21:16:15,919] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-21 21:25:09,375] ERROR django.request: Internal Server Error: /entrance/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 566, in entrance_view
+    return render(request, 'pages/entrance.html')
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'lectures' not found. 'lectures' is not a valid view function or pattern name.
+[2025-07-21 21:25:09,779] ERROR django.request: Internal Server Error: /entrance/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 566, in entrance_view
+    return render(request, 'pages/entrance.html')
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'lectures' not found. 'lectures' is not a valid view function or pattern name.
+[2025-07-21 21:25:22,169] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-21 21:25:23,012] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-21 21:25:26,173] ERROR django.request: Internal Server Error: /entrance/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 566, in entrance_view
+    return render(request, 'pages/entrance.html')
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'lectures' not found. 'lectures' is not a valid view function or pattern name.
+[2025-07-21 21:25:27,306] ERROR django.request: Internal Server Error: /entrance/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 566, in entrance_view
+    return render(request, 'pages/entrance.html')
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'lectures' not found. 'lectures' is not a valid view function or pattern name.
+[2025-07-21 21:25:27,554] ERROR django.request: Internal Server Error: /entrance/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 566, in entrance_view
+    return render(request, 'pages/entrance.html')
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'lectures' not found. 'lectures' is not a valid view function or pattern name.
+[2025-07-21 21:25:31,181] ERROR django.request: Internal Server Error: /entrance/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 566, in entrance_view
+    return render(request, 'pages/entrance.html')
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'lectures' not found. 'lectures' is not a valid view function or pattern name.
+[2025-07-21 21:25:32,019] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\urls.py changed, reloading.
+[2025-07-21 21:25:32,855] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-21 21:48:13,473] WARNING django.request: Not Found: /favicon.ico
+[2025-07-23 07:44:45,327] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-23 07:45:17,204] WARNING django.request: Not Found: /favicon.ico
+[2025-07-23 07:45:36,340] INFO core.views: ai_chat_api called
+[2025-07-23 07:46:11,289] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-23 07:46:11,290] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-23 07:46:16,889] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-23 07:46:17,211] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-23 07:46:17,222] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-23 07:46:17,223] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-23 07:46:17,232] INFO core.pdf_processor: find_similar_chunks called with query: What's the best way to learn data structures?
+[2025-07-23 07:53:15,292] INFO core.views: ai_chat_api called
+[2025-07-23 07:53:15,296] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-23 07:53:15,296] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-23 07:53:19,161] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-23 07:53:19,171] INFO core.pdf_processor: find_similar_chunks called with query: I'm struggling with algorithms, any tips?
+[2025-07-23 07:56:55,202] INFO core.views: ai_chat_api called
+[2025-07-23 07:56:55,205] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-23 07:56:55,205] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-23 07:56:58,830] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-23 07:56:58,838] INFO core.pdf_processor: find_similar_chunks called with query: I'm struggling with algorithms, any tips?
+            07:53 AM
+[2025-07-23 21:16:52,086] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-23 21:17:14,598] WARNING django.request: Not Found: /favicon.ico
+[2025-07-23 21:23:57,414] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-23 21:23:57,415] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-23 21:24:02,500] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-23 21:24:02,776] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-23 21:24:02,784] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-23 21:24:39,077] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-23 21:24:39,078] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-23 21:24:43,855] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-23 21:24:43,876] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-23 21:24:43,883] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-23 21:24:45,495] INFO core.pdf_processor: Extracted text from 62 pages in C:\Users\Administrator\Desktop\CSIT_GOD\media\books\C_Programming_Note.pdf
+[2025-07-23 21:24:46,687] INFO core.pdf_processor: Successfully processed book 'C-programming' - 189 chunks created
+[2025-07-23 21:24:58,682] INFO core.pdf_processor: Generated embeddings for 189 chunks
+[2025-07-23 21:24:58,682] INFO core.pdf_processor: Successfully completed AI training for book 'C-programming'
+[2025-07-23 21:24:58,880] INFO core.pdf_processor: Extracted text from 183 pages in C:\Users\Administrator\Desktop\CSIT_GOD\media\books\Mathematics-I.pdf
+[2025-07-23 21:24:59,985] INFO core.pdf_processor: Successfully processed book 'Mathematics-I' - 183 chunks created
+[2025-07-23 21:25:03,854] INFO core.pdf_processor: Generated embeddings for 183 chunks
+[2025-07-23 21:25:03,854] INFO core.pdf_processor: Successfully completed AI training for book 'Mathematics-I'
+[2025-07-23 21:25:05,486] INFO core.pdf_processor: Extracted text from 109 pages in C:\Users\Administrator\Desktop\CSIT_GOD\media\books\Digital_Logic.pdf
+[2025-07-23 21:25:07,393] INFO core.pdf_processor: Successfully processed book 'Digital Logic' - 316 chunks created
+[2025-07-23 21:25:26,569] INFO core.pdf_processor: Generated embeddings for 316 chunks
+[2025-07-23 21:25:26,569] INFO core.pdf_processor: Successfully completed AI training for book 'Digital Logic'
+[2025-07-23 21:26:45,703] INFO core.views: ai_chat_api called
+[2025-07-23 21:26:55,209] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-23 21:26:55,209] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-23 21:27:00,674] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-23 21:27:00,695] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-23 21:27:00,703] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-23 21:27:00,704] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-23 21:27:00,713] INFO core.pdf_processor: find_similar_chunks called with query: Advantages of digital system
+[2025-07-23 21:27:00,818] INFO core.pdf_processor: Matched chunk (semantic score=0.53): Binary Systems Page 3 
+ Working principle of generic digital computer : Memory stores programs as we
+[2025-07-23 21:27:00,818] INFO core.pdf_processor: Matched chunk (semantic score=0.50): Binary Systems Page 2 
+ Unit 1 
+Binary Systems  
+ 
+Introduction 
+We are in “Information age” since d
+[2025-07-23 21:39:07,036] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-23 21:39:07,244] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-24 07:39:10,997] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:39:15,886] WARNING django.request: Not Found: /favicon.ico
+[2025-07-24 07:51:48,862] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:54:03,348] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 07:54:04,238] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:54:16,117] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 07:54:17,080] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:54:30,978] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 07:54:32,003] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:54:38,996] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 07:54:40,678] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:55:07,999] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:55:42,111] INFO core.views: ai_chat_api called
+[2025-07-24 07:56:34,618] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 07:56:34,619] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 07:56:40,468] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 07:56:40,801] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 07:56:40,812] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 07:56:40,813] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 07:56:59,950] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 07:56:59,950] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 07:57:05,021] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 07:57:05,052] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 07:57:05,059] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 07:57:05,060] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 07:57:30,913] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 07:57:30,913] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 07:57:36,641] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 07:57:36,673] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 07:57:36,680] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 07:57:36,681] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 07:58:06,417] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 07:58:06,417] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 07:58:11,663] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 07:58:11,704] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 07:58:11,712] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 07:58:11,713] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 07:58:21,218] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 07:58:25,765] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-24 07:58:26,077] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-24 07:59:05,508] INFO core.views: ai_chat_api called
+[2025-07-24 07:59:15,948] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 07:59:15,948] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 07:59:21,517] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 07:59:21,550] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 07:59:21,572] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 07:59:21,572] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 07:59:21,580] INFO core.pdf_processor: find_similar_chunks called with query: Advantages of digital system
+[2025-07-24 07:59:21,825] INFO core.pdf_processor: Matched chunk (semantic score=0.53): Binary Systems Page 3 
+ Working principle of generic digital computer : Memory stores programs as we
+[2025-07-24 07:59:21,825] INFO core.pdf_processor: Matched chunk (semantic score=0.50): Binary Systems Page 2 
+ Unit 1 
+Binary Systems  
+ 
+Introduction 
+We are in “Information age” since d
+[2025-07-24 07:59:49,424] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:00:10,302] INFO core.views: ai_chat_api called
+[2025-07-24 08:00:18,667] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 08:00:18,668] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 08:00:23,755] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 08:00:23,777] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 08:00:23,789] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 08:00:23,790] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 08:00:23,800] INFO core.pdf_processor: find_similar_chunks called with query: Advantages of digital system
+[2025-07-24 08:00:23,871] INFO core.pdf_processor: Matched chunk (semantic score=0.53): Binary Systems Page 3 
+ Working principle of generic digital computer : Memory stores programs as we
+[2025-07-24 08:00:23,872] INFO core.pdf_processor: Matched chunk (semantic score=0.50): Binary Systems Page 2 
+ Unit 1 
+Binary Systems  
+ 
+Introduction 
+We are in “Information age” since d
+[2025-07-24 08:01:26,553] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:01:28,919] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:01:47,102] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:01:48,209] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:02:15,654] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:02:16,678] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:04:15,557] INFO core.views: ai_chat_api called
+[2025-07-24 08:04:23,905] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 08:04:23,905] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 08:04:29,001] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 08:04:29,034] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 08:04:29,045] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 08:04:29,047] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 08:04:29,058] INFO core.pdf_processor: find_similar_chunks called with query: Advantages of digital system
+[2025-07-24 08:04:29,123] INFO core.pdf_processor: Matched chunk (semantic score=0.53): Binary Systems Page 3 
+ Working principle of generic digital computer : Memory stores programs as we
+[2025-07-24 08:04:29,123] INFO core.pdf_processor: Matched chunk (semantic score=0.50): Binary Systems Page 2 
+ Unit 1 
+Binary Systems  
+ 
+Introduction 
+We are in “Information age” since d
+[2025-07-24 08:05:30,455] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:05:32,436] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:05:44,418] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:05:45,630] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:05:53,443] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:05:54,649] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:06:24,040] INFO core.views: ai_chat_api called
+[2025-07-24 08:06:26,859] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:06:35,302] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 08:06:35,302] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 08:06:35,554] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-24 08:06:36,096] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-24 08:06:40,860] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 08:06:40,893] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 08:06:40,902] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 08:06:40,904] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 08:06:40,912] INFO core.pdf_processor: find_similar_chunks called with query: Advantages of digital system
+[2025-07-24 08:06:40,983] INFO core.pdf_processor: Matched chunk (semantic score=0.53): Binary Systems Page 3 
+ Working principle of generic digital computer : Memory stores programs as we
+[2025-07-24 08:06:40,984] INFO core.pdf_processor: Matched chunk (semantic score=0.50): Binary Systems Page 2 
+ Unit 1 
+Binary Systems  
+ 
+Introduction 
+We are in “Information age” since d
+[2025-07-24 08:09:18,951] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:09:20,584] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:09:34,575] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\ai_service.py changed, reloading.
+[2025-07-24 08:09:35,801] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:10:58,486] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-24 08:10:58,797] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 66, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-24 08:11:08,513] INFO core.views: ai_chat_api called
+[2025-07-24 08:11:18,121] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 08:11:18,121] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 08:11:23,488] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-24 08:11:23,522] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-24 08:11:23,535] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-24 08:11:23,535] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 08:11:23,545] INFO core.pdf_processor: find_similar_chunks called with query: Basic theorems and Properties of Boolean algebra
+[2025-07-24 08:11:23,609] INFO core.pdf_processor: Matched chunk (semantic score=0.63): n 
+algebra, i.e., B = {0, 1}. Two-valued Boolean algebra has applications in set theory and in propo
+[2025-07-24 08:11:23,610] INFO core.pdf_processor: Matched chunk (semantic score=0.62): ra system, there are some initial assumptions, or postulates, that the system follows. We 
+can deduc
+[2025-07-24 08:11:23,610] INFO core.pdf_processor: Matched chunk (semantic score=0.61): Boolean Algebra and Logic Gates Page 4 
+ Basic theorems 
+The theorems, like the postulates, are list
+[2025-07-24 08:12:24,264] INFO core.views: ai_chat_api called
+[2025-07-24 08:12:24,269] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-24 08:12:24,269] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-24 08:12:28,534] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-24 08:12:28,543] INFO core.pdf_processor: find_similar_chunks called with query: I need study tips for CSIT, I'm feeling overwhelmed
+[2025-07-24 08:12:28,601] INFO core.pdf_processor: Matched chunk (semantic score=0.51): from CSIT Tutor
+[2025-07-24 08:12:28,601] INFO core.pdf_processor: Matched chunk (semantic score=0.48): Source:  www.csitnepal.com  Page 43 
+ x, y and z are all pointers to long ints  
+Downloaded from CSI
+[2025-07-24 08:12:28,601] INFO core.pdf_processor: Matched chunk (semantic score=0.47): Source:  www.csitnepal.com  Page 21 
+  
+ 
+Downloaded from CSIT Tutor
+[2025-07-24 08:16:21,700] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-24 08:16:24,248] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:16:41,661] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\pdf_processor.py changed, reloading.
+[2025-07-24 08:16:43,349] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:17:10,743] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-24 08:17:12,662] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-24 08:17:31,610] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-24 08:17:32,922] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 13:50:57,096] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 13:51:18,863] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-25 13:51:20,207] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 13:52:03,772] WARNING django.request: Not Found: /favicon.ico
+[2025-07-25 13:52:06,511] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-25 13:52:06,826] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-25 13:56:43,412] WARNING django.request: Not Found: /api
+[2025-07-25 13:57:37,522] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 14:11:30,091] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 14:14:13,952] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\urls.py changed, reloading.
+[2025-07-25 14:14:14,809] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 14:14:35,835] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py changed, reloading.
+[2025-07-25 14:14:36,625] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 21:41:00,332] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-25 21:41:07,778] WARNING django.request: Not Found: /favicon.ico
+[2025-07-25 21:41:25,393] INFO core.views: ai_chat_api called
+[2025-07-25 21:42:48,957] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-25 21:42:48,958] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-25 21:42:58,630] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-25 21:42:59,981] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-25 21:43:00,002] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-25 21:43:00,004] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-25 21:43:00,021] INFO core.pdf_processor: find_similar_chunks called with query: How do I prepare for my database exam?
+[2025-07-25 21:43:00,379] INFO core.pdf_processor: Matched chunk (semantic score=0.41): void main () //start the function main  
+{  
+   int marks //variable declaration  
+  
+   printf ("En
+[2025-07-25 21:43:00,381] INFO core.pdf_processor: Matched chunk (semantic score=0.40): dividual array element can be used anywhere that a normal variable with a statement such as  
+G = gr
+[2025-07-25 21:43:00,382] INFO core.pdf_processor: Matched chunk (semantic score=0.40): ata items by a single array enables us to develop concise 
+and efficient programs. For example w e c
+[2025-07-25 21:52:38,351] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-26 18:33:21,892] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-26 18:33:26,133] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-26 18:33:26,465] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-26 18:33:45,470] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-26 18:33:51,152] WARNING django.request: Not Found: /favicon.ico
+[2025-07-26 18:50:38,585] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-27 20:02:17,241] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-27 20:02:24,842] WARNING django.request: Not Found: /favicon.ico
+[2025-07-27 20:10:20,447] INFO core.views: ai_chat_api called
+[2025-07-27 20:11:09,894] INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+[2025-07-27 20:11:09,894] INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+[2025-07-27 20:11:17,805] INFO faiss.loader: Loading faiss with AVX2 support.
+[2025-07-27 20:11:18,196] INFO faiss.loader: Successfully loaded faiss with AVX2 support.
+[2025-07-27 20:11:18,219] INFO faiss: Failed to load GPU Faiss: name 'GpuIndexIVFFlat' is not defined. Will not load constructor refs for GPU indexes. This is only an error if you're trying to use GPU Faiss.
+[2025-07-27 20:11:18,221] WARNING core.ai_service: OpenAI API key not found. Some features may be limited.
+[2025-07-27 20:11:18,233] INFO core.pdf_processor: find_similar_chunks called with query: What's the best way to learn data structures?
+[2025-07-27 20:11:18,566] INFO core.pdf_processor: Matched chunk (semantic score=0.51): Source:  www.csitnepal.com  Page 37 
+  
+Structure  
+Arrays are used to store large set of data and m
+[2025-07-27 20:11:18,567] INFO core.pdf_processor: Matched chunk (semantic score=0.47): Source:  www.csitnepal.com  Page 41 
+ Arrays of structure:  
+It is possible to define a array of str
+[2025-07-27 20:11:18,567] INFO core.pdf_processor: Matched chunk (semantic score=0.46): Source:  www.csitnepal.com  Page 40 
+ Passing structure to elements to functions:  
+A structure may 
+[2025-07-28 17:19:47,916] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-28 17:21:07,710] WARNING django.request: Not Found: /favicon.ico
+[2025-07-30 19:35:47,589] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-30 19:35:52,737] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-30 19:35:53,040] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-30 19:35:55,128] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-30 19:35:55,271] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-30 19:36:22,965] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-30 19:36:23,223] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-30 19:40:16,357] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-31 19:34:16,735] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-31 19:35:47,873] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-31 19:36:35,624] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-31 19:37:02,398] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-31 19:37:28,392] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-31 19:37:32,650] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-31 19:37:32,973] ERROR django.request: Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\core\views.py", line 68, in login_view
+    return render(request, 'auth/login.html', {'form': form})
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\Administrator\Desktop\CSIT_GOD\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'guest_home' not found. 'guest_home' is not a valid view function or pattern name.
+[2025-07-31 19:43:13,918] INFO django.utils.autoreload: C:\Users\Administrator\Desktop\CSIT_GOD\core\urls.py changed, reloading.
+[2025-07-31 19:43:14,756] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-07-31 19:45:12,240] WARNING django.request: Not Found: /favicon.ico
+[2025-08-01 20:25:53,816] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-01 20:25:58,529] WARNING django.request: Not Found: /favicon.ico
+[2025-08-01 20:41:35,881] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-01 20:43:22,411] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-01 20:53:15,560] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-01 20:55:58,412] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-01 20:58:19,140] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-01 21:01:35,879] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-01 21:07:08,112] INFO django.utils.autoreload: Watching for file changes with StatReloader
+[2025-08-15 11:23:27,205] INFO django.utils.autoreload: Watching for file changes with StatReloader

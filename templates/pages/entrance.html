@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrance Preparation - CSIT GOD{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: var(--background) !important;
+    color: var(--text-header);
+  }
+  .entrance-hero {
+    background: var(--card-bg);
+    padding: 100px 0 60px;
+    color: var(--text-header);
+    text-align: center;
+    border-radius: 0 0 2rem 2rem;
+    font-family: 'Poppins', sans-serif;
+  }
+  .entrance-hero h1 {
+    color: var(--text-header);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  .entrance-hero p {
+    color: var(--accent);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+  }
+  .entrance-content {
+    padding: 60px 0 40px;
+    background: var(--background);
+    color: var(--text-header);
+  }
+  .entrance-content h2 {
+    color: var(--text-header);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  .entrance-content p, .feature-item span {
+    color: var(--text-header);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.08rem;
+  }
+  .feature-list {
+    margin-top: 2rem;
+  }
+  .feature-item i {
+    color: var(--accent);
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="entrance-hero">
+  <h1>CSIT Entrance Preparation</h1>
+  <p>Your gateway to success in the BSc.CSIT entrance exam! Find resources, tips, and practice materials to help you ace the entrance test.</p>
+</div>
+<div class="container entrance-content">
+  <div class="my-5">
+    <h2 class="text-center mb-4">Start Your Preparation</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0" style="border-radius:1.5rem;">
+          <div class="card-body text-center">
+            <i class="fas fa-chalkboard-teacher fa-3x mb-3" style="color:var(--accent);"></i>
+            <h5 class="card-title fw-bold">Lectures</h5>
+            <p class="card-text">Access video and written lectures tailored for CSIT entrance preparation. Learn from top educators and boost your understanding of key topics.</p>
+            <a href="{% url 'lectures' %}" class="btn btn-primary" style="border-radius:2rem;">View Lectures</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0" style="border-radius:1.5rem;">
+          <div class="card-body text-center">
+            <i class="fas fa-clipboard-list fa-3x mb-3" style="color:var(--accent);"></i>
+            <h5 class="card-title fw-bold">Mock Test</h5>
+            <p class="card-text">Test your knowledge with realistic mock tests. Practice under exam conditions and get instant feedback to identify your strengths and weaknesses.</p>
+            <a href="{% url 'mock_test' %}" class="btn btn-success" style="border-radius:2rem;">Take Mock Test</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0" style="border-radius:1.5rem;">
+          <div class="card-body text-center">
+            <i class="fas fa-book-open fa-3x mb-3" style="color:var(--accent);"></i>
+            <h5 class="card-title fw-bold">Books</h5>
+            <p class="card-text">Explore recommended books and study materials for the CSIT entrance exam. Download PDFs and find the best resources for your preparation.</p>
+            <a href="{% url 'books' %}" class="btn btn-warning text-white" style="border-radius:2rem;">Browse Books</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="my-5">
+    <h2 class="text-center mb-4">Preparation Resources</h2>
+    <ul class="feature-list">
+      <li class="feature-item"><i class="fas fa-book"></i> Syllabus Overview</li>
+      <li class="feature-item"><i class="fas fa-question-circle"></i> Sample Questions &amp; Answers</li>
+      <li class="feature-item"><i class="fas fa-lightbulb"></i> Preparation Tips &amp; Strategies</li>
+      <li class="feature-item"><i class="fas fa-file-pdf"></i> Downloadable Practice Papers</li>
+      <li class="feature-item"><i class="fas fa-users"></i> Join Entrance Discussion Community</li>
+    </ul>
+  </div>
+  <div class="my-5">
+    <h2 class="text-center mb-4">Why Prepare with CSIT GOD?</h2>
+    <p class="text-center">We provide curated resources, up-to-date information, and a supportive community to help you achieve your dream of joining the BSc.CSIT program.</p>
+  </div>
+</div>
+{% endblock %} 

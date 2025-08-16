@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Edit Study Goal - CSIT GOD{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="mb-4 text-center">Edit Study Goal</h2>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+                        <div class="mb-3">{{ form.description.label_tag }}{{ form.description }}</div>
+                        <div class="mb-3">{{ form.target_date.label_tag }}{{ form.target_date }}</div>
+                        <div class="mb-3">{{ form.progress.label_tag }}<br>{{ form.progress }}</div>
+                        <div class="mb-4">
+                            <label>Current Progress:</label>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: {{ goal.progress }}%;" aria-valuenow="{{ goal.progress }}" aria-valuemin="0" aria-valuemax="100">{{ goal.progress }}%</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                        <a href="{% url 'profile' %}" class="btn btn-link w-100 mt-2">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

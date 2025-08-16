@@ -1,0 +1,630 @@
+{% extends 'base.html' %}
+
+{% block title %}Subject Detail - CSIT GOD{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<!-- PDF.js library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  body {
+    background: var(--background) !important;
+  }
+  .subject-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    border-bottom: 2px solid #fde68a;
+    margin-bottom: 2rem;
+    background: #fffbe9;
+    padding: 0.5rem 0 0.2rem 0.5rem;
+    box-shadow: 0 2px 8px rgba(252, 211, 77, 0.04);
+    border-radius: 0 0 12px 12px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .subject-tab {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #1e293b;
+    font-size: 1.08rem;
+    text-decoration: none;
+    padding: 0.3rem 0.2rem 0.6rem 0.2rem;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.2s, border-bottom 0.2s;
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+  }
+  .subject-tab.active, .subject-tab:hover {
+    color: #f59e0b;
+    border-bottom: 2.5px solid #f59e0b;
+    background: none;
+  }
+  .subject-tab i {
+    margin-right: 0.5rem;
+    font-size: 1.15rem;
+  }
+  .tab-content {
+    margin-top: 1.5rem;
+    font-family: 'Inter', sans-serif;
+    color: #374151;
+  }
+  h2, h4 {
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  ul, p {
+    color: #374151;
+    font-family: 'Inter', sans-serif;
+  }
+  a {
+    color: var(--primary);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  
+  /* PDF Viewer Modal Styles */
+  .pdf-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .pdf-modal-content {
+    position: relative;
+    background-color: #fefefe;
+    margin: 2% auto;
+    padding: 0;
+    border: none;
+    width: 95%;
+    height: 90%;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  .pdf-header {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .pdf-title {
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+  }
+  
+  .pdf-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .pdf-controls button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-close-pdf {
+    background: #dc3545;
+    color: white;
+  }
+  
+  .btn-close-pdf:hover {
+    background: #c82333;
+  }
+  
+  .btn-download-pdf {
+    background: #28a745;
+    color: white;
+  }
+  
+  .btn-download-pdf:hover {
+    background: #218838;
+  }
+  
+  .pdf-container {
+    height: calc(100% - 80px);
+    overflow: hidden;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  #pdf-viewer {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  
+  .pdf-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 18px;
+    color: #666;
+  }
+  
+  /* Book card improvements */
+  .book-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  
+  .book-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .btn-read-pdf {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-read-pdf:hover {
+    background: #0056b3;
+  }
+  
+  /* Direct PDF Reader Styles */
+  .book-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+  }
+  
+  .book-title {
+    color: var(--primary);
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .book-description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .pdf-reader-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f8f9fa;
+  }
+  
+  .pdf-reader {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+  }
+  
+  .book-meta {
+    border-top: 1px solid #e9ecef;
+    padding-top: 10px;
+  }
+  
+  /* Note section styles */
+  .note-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+  }
+  
+  .note-title {
+    color: var(--primary);
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .note-description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .note-meta {
+    border-top: 1px solid #e9ecef;
+    padding-top: 10px;
+  }
+  
+  /* Question section styles */
+  .question-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+  }
+  
+  .question-title {
+    color: var(--primary);
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .question-description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .question-meta {
+    border-top: 1px solid #e9ecef;
+    padding-top: 10px;
+  }
+  
+  /* Practical section styles */
+  .practical-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+  }
+  
+  .practical-title {
+    color: var(--primary);
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .practical-description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .practical-meta {
+    border-top: 1px solid #e9ecef;
+    padding-top: 10px;
+  }
+  
+  /* Responsive PDF reader */
+  @media (max-width: 768px) {
+    .pdf-reader-container {
+      height: 400px;
+    }
+    
+    .book-header, .note-header, .question-header, .practical-header {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 10px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">{{ subject.name }}</h2>
+    <div class="subject-tabs">
+        <a href="#" id="tab-chapters" class="subject-tab active"><i class="bi bi-list"></i>Chapters</a>
+        <a href="#" id="tab-syllabus" class="subject-tab"><i class="bi bi-mortarboard"></i>Syllabus</a>
+        <a href="#" id="tab-question-banks" class="subject-tab"><i class="bi bi-grid-3x3-gap"></i>Question Banks</a>
+        <a href="#" id="tab-questions" class="subject-tab"><i class="bi bi-question-circle"></i>Questions</a>
+        <a href="#" id="tab-text-book" class="subject-tab"><i class="bi bi-book"></i>Text Book</a>
+        <a href="#" id="tab-practical" class="subject-tab"><i class="bi bi-cash-stack"></i>Practical</a>
+        <a href="#" id="tab-viva" class="subject-tab"><i class="bi bi-headset"></i>Viva</a>
+    </div>
+    <div class="tab-content" id="content-chapters">
+        <h4>Chapters</h4>
+        {% if notes %}
+            {% for note in notes %}
+                <div class="note-section mb-4">
+                    <div class="note-header d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="note-title">{{ note.title }}</h5>
+                        <div class="note-actions">
+                            <button class="btn btn-info btn-sm" onclick="togglePdfView('note-{{ note.id }}')">
+                                <i class="bi bi-eye"></i> <span id="toggle-text-note-{{ note.id }}">View PDF</span>
+                            </button>
+                            <a href="{{ note.file.url }}" class="btn btn-info btn-sm" target="_blank">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                    {% if note.description %}
+                        <p class="note-description text-muted mb-3">{{ note.description }}</p>
+                    {% endif %}
+                    {% if note.file %}
+                        <div id="pdf-container-note-{{ note.id }}" class="pdf-reader-container" style="display: none;">
+                            <iframe src="{{ note.file.url }}" class="pdf-reader" frameborder="0"></iframe>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">No PDF file available for this note.</div>
+                    {% endif %}
+                    <div class="note-meta text-muted small mt-2">
+                        Uploaded: {{ note.uploaded_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No chapters/notes available for this subject yet.</p>
+        {% endif %}
+    </div>
+    <div class="tab-content d-none" id="content-syllabus">
+        <h4>Syllabus</h4>
+        <p>Coming soon...</p>
+    </div>
+    <div class="tab-content d-none" id="content-question-banks">
+        <h4>Question Banks</h4>
+        <p>Coming soon...</p>
+    </div>
+    <div class="tab-content d-none" id="content-questions">
+        <h4>Past Questions</h4>
+        {% if past_questions %}
+            {% for question in past_questions %}
+                <div class="question-section mb-4">
+                    <div class="question-header d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="question-title">{{ question.title }}</h5>
+                        <div class="question-actions">
+                            <button class="btn btn-warning btn-sm" onclick="togglePdfView('question-{{ question.id }}')">
+                                <i class="bi bi-eye"></i> <span id="toggle-text-question-{{ question.id }}">View PDF</span>
+                            </button>
+                            <a href="{{ question.file.url }}" class="btn btn-warning btn-sm" target="_blank">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                    {% if question.description %}
+                        <p class="question-description text-muted mb-3">{{ question.description }}</p>
+                    {% endif %}
+                    {% if question.file %}
+                        <div id="pdf-container-question-{{ question.id }}" class="pdf-reader-container" style="display: none;">
+                            <iframe src="{{ question.file.url }}" class="pdf-reader" frameborder="0"></iframe>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">No PDF file available for this question.</div>
+                    {% endif %}
+                    <div class="question-meta text-muted small mt-2">
+                        Uploaded: {{ question.uploaded_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No past questions available for this subject yet.</p>
+        {% endif %}
+    </div>
+    <div class="tab-content d-none" id="content-text-book">
+        <h4>Text Books</h4>
+        {% if books %}
+            {% for book in books %}
+                <div class="book-section mb-4">
+                    <div class="book-header d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="book-title">{{ book.title }}</h5>
+                        <div class="book-actions">
+                            <a href="{{ book.file.url }}" class="btn btn-primary btn-sm" target="_blank">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                    {% if book.description %}
+                        <p class="book-description text-muted mb-3">{{ book.description }}</p>
+                    {% endif %}
+                    {% if book.file %}
+                        <div class="pdf-reader-container">
+                            <iframe src="{{ book.file.url }}" class="pdf-reader" frameborder="0"></iframe>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">No PDF file available for this textbook.</div>
+                    {% endif %}
+                    <div class="book-meta text-muted small mt-2">
+                        Uploaded: {{ book.uploaded_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No textbooks available for this subject yet.</p>
+        {% endif %}
+    </div>
+    <div class="tab-content d-none" id="content-practical">
+        <h4>Practicals</h4>
+        {% if practicals %}
+            {% for practical in practicals %}
+                <div class="practical-section mb-4">
+                    <div class="practical-header d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="practical-title">{{ practical.title }}</h5>
+                        <div class="practical-actions">
+                            <button class="btn btn-success btn-sm" onclick="togglePdfView('practical-{{ practical.id }}')">
+                                <i class="bi bi-eye"></i> <span id="toggle-text-practical-{{ practical.id }}">View PDF</span>
+                            </button>
+                            <a href="{{ practical.file.url }}" class="btn btn-success btn-sm" target="_blank">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                    {% if practical.description %}
+                        <p class="practical-description text-muted mb-3">{{ practical.description }}</p>
+                    {% endif %}
+                    {% if practical.file %}
+                        <div id="pdf-container-practical-{{ practical.id }}" class="pdf-reader-container" style="display: none;">
+                            <iframe src="{{ practical.file.url }}" class="pdf-reader" frameborder="0"></iframe>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">No PDF file available for this practical.</div>
+                    {% endif %}
+                    <div class="practical-meta text-muted small mt-2">
+                        Uploaded: {{ practical.uploaded_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No practicals available for this subject yet.</p>
+        {% endif %}
+    </div>
+    <div class="tab-content d-none" id="content-viva">
+        <h4>Viva</h4>
+        <p>Coming soon...</p>
+    </div>
+</div>
+
+<!-- PDF Viewer Modal -->
+<div id="pdfModal" class="pdf-modal">
+    <div class="pdf-modal-content">
+        <div class="pdf-header">
+            <h5 class="pdf-title" id="pdfTitle">Loading...</h5>
+            <div class="pdf-controls">
+                <a href="#" id="downloadPdfLink" class="btn-download-pdf" target="_blank">
+                    <i class="bi bi-download"></i> Download
+                </a>
+                <button class="btn-close-pdf" onclick="closePdfViewer()">
+                    <i class="bi bi-x-lg"></i> Close
+                </button>
+            </div>
+        </div>
+        <div class="pdf-container">
+            <div id="pdfLoading" class="pdf-loading">
+                <i class="bi bi-hourglass-split"></i> Loading PDF...
+            </div>
+            <iframe id="pdf-viewer" style="display: none;"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set PDF.js worker path
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let currentPdfUrl = '';
+
+function openPdfViewer(pdfUrl, title) {
+    currentPdfUrl = pdfUrl;
+    document.getElementById('pdfTitle').textContent = title;
+    document.getElementById('downloadPdfLink').href = pdfUrl;
+    
+    const modal = document.getElementById('pdfModal');
+    const loading = document.getElementById('pdfLoading');
+    const viewer = document.getElementById('pdf-viewer');
+    
+    modal.style.display = 'block';
+    loading.style.display = 'flex';
+    viewer.style.display = 'none';
+    
+    // Use PDF.js to load and display the PDF
+    loadPdfWithJs(pdfUrl);
+}
+
+function loadPdfWithJs(pdfUrl) {
+    const loading = document.getElementById('pdfLoading');
+    const viewer = document.getElementById('pdf-viewer');
+    
+    // Show loading state
+    loading.innerHTML = '<i class="bi bi-hourglass-split"></i> Loading PDF...';
+    loading.style.display = 'flex';
+    viewer.style.display = 'none';
+    
+    // Try to load PDF using iframe first (works for most browsers)
+    viewer.src = pdfUrl;
+    
+    // Set a timeout to check if PDF loaded successfully
+    const loadTimeout = setTimeout(() => {
+        if (viewer.style.display === 'none') {
+            // If iframe didn't load, try alternative approach
+            loadPdfAlternative(pdfUrl);
+        }
+    }, 5000);
+    
+    viewer.onload = function() {
+        clearTimeout(loadTimeout);
+        loading.style.display = 'none';
+        viewer.style.display = 'block';
+    };
+    
+    viewer.onerror = function() {
+        clearTimeout(loadTimeout);
+        loadPdfAlternative(pdfUrl);
+    };
+}
+
+function loadPdfAlternative(pdfUrl) {
+    const loading = document.getElementById('pdfLoading');
+    const viewer = document.getElementById('pdf-viewer');
+    
+    loading.innerHTML = '<i class="bi bi-exclamation-triangle"></i> PDF viewer not available. <br><a href="' + pdfUrl + '" target="_blank" class="btn btn-primary btn-sm mt-2">Open in New Tab</a>';
+    
+    // Hide the iframe since it's not working
+    viewer.style.display = 'none';
+}
+
+function closePdfViewer() {
+    const modal = document.getElementById('pdfModal');
+    const viewer = document.getElementById('pdf-viewer');
+    const loading = document.getElementById('pdfLoading');
+    
+    modal.style.display = 'none';
+    viewer.src = '';
+    loading.innerHTML = '<i class="bi bi-hourglass-split"></i> Loading PDF...';
+    currentPdfUrl = '';
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('pdfModal');
+    if (event.target === modal) {
+        closePdfViewer();
+    }
+}
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closePdfViewer();
+    }
+});
+
+// Toggle PDF view function
+function togglePdfView(containerId) {
+    const container = document.getElementById('pdf-container-' + containerId);
+    const toggleText = document.getElementById('toggle-text-' + containerId);
+    
+    if (container.style.display === 'none') {
+        container.style.display = 'block';
+        toggleText.textContent = 'Hide PDF';
+    } else {
+        container.style.display = 'none';
+        toggleText.textContent = 'View PDF';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.subject-tab');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Remove active from all tabs
+            tabs.forEach(t => t.classList.remove('active'));
+            // Hide all content
+            contents.forEach(c => c.classList.add('d-none'));
+            // Activate clicked tab
+            tab.classList.add('active');
+            // Show corresponding content
+            const contentId = 'content-' + tab.id.replace('tab-', '');
+            document.getElementById(contentId).classList.remove('d-none');
+        });
+    });
+});
+</script>
+{% endblock %} 
