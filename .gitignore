@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local runtime data
+*.log
+db.sqlite3
+media/
+
+# Vercel local project metadata
+.vercel/
