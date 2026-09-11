@@ -1,0 +1,3 @@
+# Install after requirements.txt when semantic embedding training is needed.
+sentence-transformers==2.2.2
+faiss-cpu==1.8.0

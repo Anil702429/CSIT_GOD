@@ -1,0 +1,14 @@
+# Local data and generated files must not be included in serverless functions.
+media/
+db.sqlite3
+*.log
+__pycache__/
+*.py[cod]
+staticfiles/
+.git/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example

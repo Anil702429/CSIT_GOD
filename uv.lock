@@ -130,7 +130,6 @@ dependencies = [
     { name = "beautifulsoup4" },
     { name = "django" },
     { name = "django-smart-selects" },
-    { name = "faiss-cpu" },
     { name = "nltk" },
     { name = "numpy" },
     { name = "openai" },
@@ -140,6 +139,11 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "requests" },
     { name = "scikit-learn" },
+]
+
+[package.optional-dependencies]
+training = [
+    { name = "faiss-cpu" },
     { name = "sentence-transformers" },
 ]
 
@@ -148,7 +152,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = "==4.12.2" },
     { name = "django", specifier = "==4.2.23" },
     { name = "django-smart-selects", specifier = "==1.6.0" },
-    { name = "faiss-cpu", specifier = "==1.8.0" },
+    { name = "faiss-cpu", marker = "extra == 'training'", specifier = "==1.8.0" },
     { name = "nltk", specifier = "==3.8.1" },
     { name = "numpy", specifier = "==1.26.4" },
     { name = "openai", specifier = "==1.3.0" },
@@ -158,8 +162,9 @@ requires-dist = [
     { name = "python-dotenv", specifier = "==1.0.0" },
     { name = "requests", specifier = "==2.31.0" },
     { name = "scikit-learn", specifier = "==1.3.0" },
-    { name = "sentence-transformers", specifier = "==2.2.2" },
+    { name = "sentence-transformers", marker = "extra == 'training'", specifier = "==2.2.2" },
 ]
+provides-extras = ["training"]
 
 [[package]]
 name = "cuda-bindings"
